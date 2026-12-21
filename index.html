@@ -246,6 +246,80 @@ footer .legal{margin-top:34px;padding-top:20px;border-top:1px solid #2a2826;font
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .mock{position:fixed;right:14px;bottom:14px;background:var(--sun);font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;z-index:98}
 
+
+/* ───── 페이지 ───── */
+#pg{display:none;padding-bottom:40px;min-height:60vh}
+.ph1{padding:40px 0 10px}
+.ph1 .crumb{font-size:13px;color:var(--sub);font-weight:600}
+.ph1 .crumb a{color:var(--sub)}
+.ph1 h1{font-size:46px;font-weight:900;letter-spacing:-2px;margin-top:8px}
+.ph1 p{color:var(--sub);font-size:17px;margin-top:8px;line-height:1.6}
+.ph1 .acts{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chips a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;background:#fff}
+.chips a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rkbox{display:flex;align-items:center;gap:18px;background:var(--cream);border-radius:20px;padding:18px 22px;margin-top:24px}
+.rkbox b{font-size:18px}.rkbox p{color:var(--sub);font-size:14px;margin-top:2px}
+.rkbox .pill{margin-left:auto}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rkl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rkc{border:1px solid var(--line);border-radius:22px;padding:20px;background:#fff;display:block;transition:box-shadow .2s}
+.rkc:hover{box-shadow:0 14px 40px rgba(0,0,0,.08)}
+.rkc small{font-size:12px;font-weight:800;color:var(--hot);letter-spacing:1px}
+.rkc h3{font-size:20px;font-weight:900;letter-spacing:-.6px;margin-top:6px}
+.rkc ol{list-style:none;margin-top:12px}
+.rkc li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-weight:700;font-size:14px}
+.rkc li i{font-style:normal;width:20px;font-weight:900;color:var(--sub)}
+.rkc li img{width:34px;height:34px;border-radius:9px}
+.rkc li em{margin-left:auto;font-style:normal;color:var(--sub);font-weight:600;font-size:13px}
+.row1{display:flex;gap:18px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:16px 18px;background:#fff;margin-bottom:12px}
+.row1 .no{font-size:30px;font-weight:900;width:44px;text-align:center;letter-spacing:-1px}
+.row1>img{width:92px;height:92px;border-radius:16px;flex:none}
+.row1 .tx{flex:1;min-width:0}
+.row1 .tx b{font-size:18px;font-weight:900}
+.row1 .tx p{color:var(--sub);font-size:14px;margin-top:4px}
+.row1 .tx .sc2{font-size:13px;font-weight:800;margin-top:6px}
+.row1 .tx .sc2 .stars{font-size:13px}
+.row1 .vt{text-align:center;min-width:110px}
+.row1 .vt strong{display:block;font-size:30px;font-weight:900;letter-spacing:-1px;line-height:1}
+.row1 .vt span{font-size:12px;color:var(--sub)}
+.row1 .vt button{margin-top:8px;width:100%;height:38px;border-radius:12px;border:1.5px solid var(--ink);font-weight:800;font-size:14px}
+.row1 .vt button.on{background:var(--hot);border-color:var(--hot);color:#fff}
+.bdg{display:inline-block;font-size:11px;font-weight:900;padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:3px;background:var(--hot);color:#fff}
+.bdg.g{background:var(--ink)}
+.ballot{position:sticky;bottom:16px;z-index:20;display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:999px;padding:12px 22px;width:max-content;margin:18px auto 0;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.ballot i{font-style:normal;width:28px;height:28px;border-radius:50%;border:1.5px solid #666;display:grid;place-items:center;font-size:13px}
+.ballot i.on{background:var(--hot);border-color:var(--hot)}
+.txt{max-width:760px;font-size:16px;line-height:1.8;color:#333}
+.txt h3{font-size:20px;font-weight:900;margin:26px 0 6px;color:var(--ink)}
+.txt li{margin-left:20px}
+.mc .sc{font-size:12px;font-weight:800;margin-top:8px}.mc .sc .stars{font-size:12px}.mc .sc small{color:var(--sub);font-weight:500}
+.mc,.it .ph,.rc{cursor:pointer}
+.me{display:flex;align-items:center;gap:8px;font-weight:700}
+.me img{width:30px;height:30px;border-radius:50%}
+/* 창 */
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90;display:none;align-items:center;justify-content:center;padding:20px}
+.dim.on{display:flex}
+.modal{background:#fff;border-radius:24px;width:100%;max-width:480px;padding:28px;max-height:90vh;overflow:auto;position:relative}
+.modal h2{font-size:26px;font-weight:900;letter-spacing:-1px}
+.modal p.s{color:var(--sub);font-size:14px;margin-top:6px}
+.modal label{display:block;font-weight:800;font-size:14px;margin-top:16px}
+.modal input,.modal select,.modal textarea{width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;outline:0}
+.modal input:focus,.modal select:focus,.modal textarea:focus{border-color:var(--ink)}
+.modal textarea{height:90px;resize:vertical}
+.modal .go{width:100%;height:52px;border-radius:14px;background:var(--hot);color:#fff;font-weight:900;font-size:16px;margin-top:22px}
+.modal .x{position:absolute;right:18px;top:16px;font-size:26px;color:var(--sub)}
+.stars-in{display:flex;gap:4px;margin-top:6px}
+.stars-in button{font-size:28px;color:#ddd;line-height:1}
+.stars-in button.on{color:var(--hot)}
+.item{display:grid;grid-template-columns:1fr 1fr;gap:34px;padding-top:30px}
+.item .big{border-radius:24px;overflow:hidden;aspect-ratio:1}
+.item h1{font-size:38px;font-weight:900;letter-spacing:-1.6px;margin-top:6px}
+.item .q2{font-size:20px;font-weight:700;line-height:1.5;margin-top:18px;padding:18px 20px;background:var(--cream);border-radius:18px}
+.item .who{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:700}
+.item .who img{width:36px;height:36px;border-radius:50%}
+@media(max-width:1000px){.grid4{grid-template-columns:1fr 1fr}.rkl{grid-template-columns:1fr}.item{grid-template-columns:1fr}.row1>img{width:64px;height:64px}.row1 .no{width:28px;font-size:22px}.ph1 h1{font-size:34px}}
+
 @media(max-width:1000px){
   .wrap{padding:0 18px}
   .hero{grid-template-columns:1fr;padding-top:32px}
@@ -265,20 +339,20 @@ footer .legal{margin-top:34px;padding-top:20px;border-top:1px solid #2a2826;font
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#" onclick="go('home');return false"><img src="logo-wide.svg" alt="찐추"></a>
+    <a class="logo" href="#/"><img src="logo-wide.svg" alt="찐추"></a>
     <label class="search">
       <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="8" r="6"/><path d="M13 13l4 4"/></svg>
-      <input placeholder="선물, 맛집, 영화, 앱… 진짜 추천만 찾기">
+      <input id="q" placeholder="선물, 맛집, 영화, 앱… 진짜 추천만 찾기">
       <kbd>Ctrl K</kbd>
     </label>
     <div class="sp"></div>
-    <a class="ghost" href="#" onclick="toast('시험 화면이에요');return false">로그인</a>
-    <button class="pill line" onclick="go('mine')">내 찐추 <span class="n" id="cnt">0</span></button>
-    <button class="pill dark" onclick="toast('시험 화면이라 올리기는 아직 안 돼요')">+ 찐추 올리기</button>
+    <span id="meBox"><a class="ghost" href="#" onclick="openLogin();return false">로그인</a></span>
+    <button class="pill line" onclick="location.hash='#/mine'">내 찐추 <span class="n" id="cnt">0</span></button>
+    <button class="pill dark" onclick="openPost()">+ 찐추 올리기</button>
   </div>
   <div class="wrap">
-    <nav class="menu">
-      <a class="on" href="#">전체</a><a href="#">랭킹</a><a href="#">맛집</a><a href="#">카페</a><a href="#">선물</a><a href="#">물건</a><a href="#">뷰티</a><a href="#">패션</a><a href="#">집꾸미기</a><a href="#">영화·드라마</a><a href="#">웹툰·책</a><a href="#">앱</a><a href="#">여행</a><a href="#">반려동물</a><a href="#">모음집</a><a class="deal" href="#deals">할인</a>
+    <nav class="menu" id="menu">
+      <a href="#/">전체</a><a href="#/rank">랭킹</a><a href="#/c/맛집">맛집</a><a href="#/c/카페">카페</a><a href="#/c/선물">선물</a><a href="#/c/물건">물건</a><a href="#/c/뷰티">뷰티</a><a href="#/c/패션">패션</a><a href="#/c/집꾸미기">집꾸미기</a><a href="#/c/영화·드라마">영화·드라마</a><a href="#/c/웹툰·책">웹툰·책</a><a href="#/c/앱">앱</a><a href="#/c/여행">여행</a><a href="#/c/반려동물">반려동물</a><a href="#/col">모음집</a><a class="deal" href="#/deals">할인</a>
     </nav>
   </div>
 </header>
@@ -292,8 +366,8 @@ footer .legal{margin-top:34px;padding-top:20px;border-top:1px solid #2a2826;font
       <h1>모르는 사람 별점 말고<br><span class="u">내 사람의 찐추</span>.</h1>
       <p class="lead">단골 국밥집, 3년째 쓰는 이어폰, 두 번 본 영화.<br>내 최애를 한 페이지에 모으고, 남의 최애를 구경하세요.</p>
       <div class="acts">
-        <button class="pill hot" style="height:54px;padding:0 28px;font-size:17px" onclick="go('mine')">내 찐추 페이지 만들기</button>
-        <a class="pill line" style="height:54px;padding:0 26px;font-size:17px" href="#today">구경하기</a>
+        <button class="pill hot" style="height:54px;padding:0 28px;font-size:17px" onclick="location.hash='#/mine'">내 찐추 페이지 만들기</button>
+        <a class="pill line" style="height:54px;padding:0 26px;font-size:17px" href="#/" onclick="document.getElementById('today').scrollIntoView({behavior:'smooth'});return false">구경하기</a>
       </div>
       <div class="trust">
         <div><b>12,480</b><span>올라온 찐추</span></div>
@@ -310,14 +384,14 @@ footer .legal{margin-top:34px;padding-top:20px;border-top:1px solid #2a2826;font
         <div class="cap"><b>연남동 ○○커피</b><p>"창가 자리, 비 오는 날"</p></div></div>
       <span class="sticker st1">6년째 단골</span>
       <span class="sticker st2">3년째 매일 씀</span>
-      <div class="score mini"><img class="lg" src="logo-wide.svg" alt="찐추"><div class="row"><span class="big">4.9</span><div><span class="stars">★★★★★</span><small>써 본 사람 2,847명</small></div></div><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#D8322A"/></svg>본인 확인된 사람만<i>›</i></div></div>
+      <div class="score mini" onclick="location.hash='#/trust'" style="cursor:pointer"><img class="lg" src="logo-wide.svg" alt="찐추"><div class="row"><span class="big">4.9</span><div><span class="stars">★★★★★</span><small>써 본 사람 2,847명</small></div></div><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#D8322A"/></svg>본인 확인된 사람만<i>›</i></div></div>
     </div>
   </div>
 
   <div class="tiles">
-    <a class="tile" href="#today"><img src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=1200&h=700&fit=crop">
+    <a class="tile" href="#/c/물건"><img src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=1200&h=700&fit=crop">
       <div class="in"><h3>살 거 고민될 땐<br>찐템부터</h3><p>오래 써 본 사람이 고른 물건과 선물</p><span class="pill white">찐템 보러 가기 →</span></div></a>
-    <a class="tile" href="#feed"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&h=700&fit=crop">
+    <a class="tile" href="#/c/맛집"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&h=700&fit=crop">
       <div class="in"><h3>어디 갈지 모를 땐<br>동네 찐맛집</h3><p>단골들이 몰래 아끼는 맛집·카페</p><span class="pill white">내 동네 보기 →</span></div></a>
   </div>
 
@@ -327,7 +401,7 @@ footer .legal{margin-top:34px;padding-top:20px;border-top:1px solid #2a2826;font
   </section>
 
   <section id="today">
-    <div class="st"><h2>오늘의 찐추 5</h2><small>어제보다 가장 많이 저장된 것</small><a class="all" href="#">전체 랭킹 →</a></div>
+    <div class="st"><h2>오늘의 찐추 5</h2><small>어제보다 가장 많이 저장된 것</small><a class="all" href="#/rank">전체 랭킹 →</a></div>
     <div class="top5" id="top5"></div>
   </section>
 
@@ -338,7 +412,7 @@ footer .legal{margin-top:34px;padding-top:20px;border-top:1px solid #2a2826;font
       <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop">
     </div>
     <div><b>찐추가 처음이세요?</b><p>마음에 드는 걸 하트로 담으면 "나의 찐추" 페이지가 생겨요. 링크 하나로 친구한테 보내면 끝.</p></div>
-    <button class="pill hot" onclick="go('mine')">내 페이지 만들기</button>
+    <button class="pill hot" onclick="location.hash='#/mine'">내 페이지 만들기</button>
   </div>
 
   <div class="awards">
@@ -346,7 +420,7 @@ footer .legal{margin-top:34px;padding-top:20px;border-top:1px solid #2a2826;font
       <span class="k">찐추 어워즈 2027</span>
       <h2>써 본 사람들이<br>뽑은 올해의 찐추.</h2>
       <p>랭킹 맨 위에 오른 맛집·물건·가게는 찐추 배지를 받아요.<br>배지는 돈으로 못 사요. 누르면 뽑아 준 사람들이 다 보여요.</p>
-      <div class="acts"><a class="pill dark" href="#today">랭킹 보기</a><a class="pill line" href="#" onclick="toast('시험 화면이에요');return false">가게 사장님이세요?</a></div>
+      <div class="acts"><a class="pill dark" href="#/rank">랭킹 보기</a><a class="pill line" href="#/biz">가게 사장님이세요?</a></div>
     </div>
     <div class="aw"><svg class="stamp" viewBox="0 0 140 140"><circle cx="70" cy="70" r="64" fill="#D8322A"/><circle cx="70" cy="70" r="55" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 4"/><text x="70" y="52" text-anchor="middle" font-family="Pretendard" font-weight="800" font-size="14" fill="#fff">찐추 랭킹</text><text x="70" y="92" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="40" fill="#fff" letter-spacing="-2">1위</text><text x="70" y="112" text-anchor="middle" font-family="Pretendard" font-weight="700" font-size="12" fill="#fff">2026.12</text></svg><svg class="hexb" viewBox="0 0 200 230"><polygon points="100,6 194,59 194,171 100,224 6,171 6,59" fill="#fff" stroke="#151515" stroke-width="7" stroke-linejoin="round"/><polygon points="100,206 180,161 180,150 20,150 20,161" fill="#D8322A"/><image href="logo-wide.svg" x="45" y="34" width="110" height="58"/><rect x="0" y="100" width="200" height="40" fill="#151515"/><text x="100" y="128" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="25" fill="#fff" letter-spacing="-1">올해의 찐추</text><text x="100" y="185" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="26" fill="#fff">2027</text></svg><svg class="plate" viewBox="0 0 170 130"><rect x="0" y="0" width="170" height="118" rx="10" fill="#151515"/><rect x="12" y="12" width="146" height="94" rx="4" fill="#F4F0EA"/><image href="logo-wide.svg" x="45" y="20" width="80" height="42"/><text x="85" y="88" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="22" fill="#151515" letter-spacing="-.5">찐추 2027</text><circle cx="20" cy="20" r="3" fill="#888"/><circle cx="150" cy="20" r="3" fill="#888"/><circle cx="20" cy="98" r="3" fill="#888"/><circle cx="150" cy="98" r="3" fill="#888"/><rect x="60" y="118" width="50" height="12" fill="#151515"/></svg></div>
     <div class="kinds">
@@ -369,7 +443,7 @@ footer .legal{margin-top:34px;padding-top:20px;border-top:1px solid #2a2826;font
 
   <section id="feed">
     <div class="st"><h2>새로 올라온 찐추</h2><small>이번 주 312개, 진짜 써 본 사람들이</small>
-      <a class="all" href="#">정렬: 많이 저장된 순 ▾</a></div>
+      <a class="all" href="#" id="sortBtn" onclick="toggleSort();return false">정렬: 많이 저장된 순 ▾</a></div>
     <div class="masonry" id="masonry"></div>
   </section>
 
@@ -390,26 +464,53 @@ footer .legal{margin-top:34px;padding-top:20px;border-top:1px solid #2a2826;font
   <div class="cover"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1600&h=500&fit=crop"></div>
   <div class="wrap">
     <div class="prof">
-      <div class="av">나</div>
-      <div><h1>나의 찐추</h1><p>담은 찐추 <b id="cnt2">0</b>개 · 하트를 누르면 여기 모여요</p></div>
+      <div class="av" id="myAv">나</div>
+      <div><h1 id="myName">나의 찐추</h1><p>담은 찐추 <b id="cnt2">0</b>개 · 하트를 누르면 여기 모여요</p></div>
       <div class="acts">
         <button class="pill line" onclick="copyLink()">링크 복사</button>
-        <button class="pill dark" onclick="go('home')">더 담으러 가기</button>
+        <button class="pill dark" onclick="location.hash='#/'">더 담으러 가기</button>
       </div>
     </div>
-    <div class="urlbox">jjinchu.com/<b>내이름</b> <span>· 이 주소만 보내면 친구가 바로 봐요</span></div>
+    <div class="urlbox" id="urlbox"></div>
     <div id="mineArea"></div>
   </div>
 </main>
+
+<main id="pg"><div class="wrap" id="pgIn"></div></main>
+
+<div class="dim" id="dimLogin"><div class="modal">
+  <button class="x" onclick="closeDim()">×</button>
+  <h2>찐추 시작하기</h2><p class="s">이름만 정하면 바로 써요. 시험 화면이라 이 브라우저에만 저장돼요.</p>
+  <form onsubmit="doLogin(event)">
+    <label>찐추에서 쓸 이름</label><input id="lgName" maxlength="12" placeholder="예) 민지" required>
+    <label>한 줄 소개 (안 써도 돼요)</label><input id="lgBio" maxlength="30" placeholder="예) 을지로 직장인 · 해장 맛집">
+    <button class="go">시작하기</button>
+  </form>
+</div></div>
+
+<div class="dim" id="dimPost"><div class="modal">
+  <button class="x" onclick="closeDim()">×</button>
+  <h2>찐추 올리기</h2><p class="s">진짜 써 보고, 가 보고, 본 것만 올려 주세요.</p>
+  <form onsubmit="doPost(event)">
+    <label>무엇인가요?</label><input id="psName" maxlength="40" placeholder="예) 을지로 ○○라멘 / 무선 헤드폰 ○○" required>
+    <label>분류</label><select id="psCat"></select>
+    <label>한마디</label><textarea id="psSay" maxlength="200" placeholder="예) 해장은 무조건 여기. 6년째 다녀요." required></textarea>
+    <label>얼마나 썼어요? / 다녔어요?</label><input id="psYr" maxlength="20" placeholder="예) 3년째 씀, 6년째 단골">
+    <label>내 점수</label><div class="stars-in" id="psStars"></div>
+    <label>사진 주소 (안 넣으면 기본 사진)</label><input id="psImg" placeholder="https://...">
+    <button class="go">올리기</button>
+  </form>
+</div></div>
 
 <footer>
   <div class="wrap">
     <div class="lg2">찐추</div>
     <p style="margin-top:8px">진짜 추천만 모아 두는 곳</p>
     <div class="cols">
-      <div><b>찐추</b><a href="#">소개</a><a href="#">찐추 올리기</a><a href="#">아침 메일</a></div>
-      <div><b>둘러보기</b><a href="#">랭킹</a><a href="#">모음집</a><a href="#">할인</a></div>
-      <div><b>도움</b><a href="#">자주 묻는 질문</a><a href="#">신고하기</a><a href="#">문의</a></div>
+      <div><b>찐추</b><a href="#/about">소개</a><a href="#" onclick="openPost();return false">찐추 올리기</a><a href="#/mail">아침 메일</a></div>
+      <div><b>둘러보기</b><a href="#/rank">랭킹</a><a href="#/col">모음집</a><a href="#/deals">할인</a></div>
+      <div><b>믿을 수 있게</b><a href="#/trust">점수 매기는 법</a><a href="#/badges">배지 받는 법</a><a href="#/biz">가게 사장님</a></div>
+      <div><b>도움</b><a href="#/faq">자주 묻는 질문</a><a href="#/report">신고하기</a><a href="#/contact">문의</a></div>
     </div>
     <div class="legal">이 사이트의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 사는 사람이 내는 값은 똑같습니다.<br>시험 화면 · 실제 서비스가 아니며 상품·가게 이름은 예시입니다.</div>
   </div>
@@ -463,84 +564,424 @@ const DEALS=[
  {s:'○○뷰티',c:'#d53f8c',d:'핸드크림 1+1 (이번 주까지)',code:'링크로 바로',v:54},
 ];
 
+
+/* 분류와 데이터 */
+const CATN=['맛집','카페','선물','물건','뷰티','패션','집꾸미기','영화·드라마','웹툰·책','앱','여행','반려동물'];
+const CATP={'맛집':'kfood','카페':'cafe2','선물':'gift','물건':'head','뷰티':'tube','패션':'shoe','집꾸미기':'lamp','영화·드라마':'cinema','웹툰·책':'comic','앱':'app','여행':'beach','반려동물':'dog'};
+const CATOF={1:'물건',2:'맛집',3:'뷰티',4:'물건',5:'선물',11:'카페',12:'웹툰·책',13:'반려동물',14:'여행',15:'맛집',16:'앱',17:'패션',18:'맛집',19:'집꾸미기',20:'여행',21:'웹툰·책'};
+const EXTRA=[
+ {id:31,cat:'맛집',p:'kfood',nm:'종로 ○○백반',brand:'서울 종로구',by:'minji',q:'반찬 열두 가지, 9천 원',yr:'4년째 단골'},
+ {id:32,cat:'맛집',p:'street',nm:'광장시장 ○○빈대떡',brand:'서울 종로구',by:'doyun',q:'줄 서도 10분이면 들어가요'},
+ {id:33,cat:'카페',p:'cafe',nm:'성수 ○○로스터리',brand:'서울 성동구',by:'hana',q:'원두 사러 일부러 가요',yr:'2년째 단골'},
+ {id:34,cat:'카페',p:'cafe2',nm:'망원 ○○커피',brand:'서울 마포구',by:'seoyeon',q:'콘센트 많고 조용해요'},
+ {id:35,cat:'선물',p:'gift',nm:'○○ 수건 선물 세트',brand:'○○리빙',pr:'32,000원',by:'seoyeon',q:'받는 사람 백이면 백 좋아함'},
+ {id:36,cat:'선물',p:'watch',nm:'가죽 시계줄',brand:'○○레더',pr:'45,000원',by:'junho',q:'아버지 선물로 실패 없음'},
+ {id:37,cat:'물건',p:'tent',nm:'원터치 텐트 2인용',brand:'○○캠핑',pr:'159,000원',by:'junho',q:'30초면 펴짐',yr:'5년째 씀'},
+ {id:38,cat:'물건',p:'lamp',nm:'무선 무드등',brand:'○○라이트',pr:'24,000원',by:'hana',q:'충전 한 번에 일주일'},
+ {id:39,cat:'뷰티',p:'cream',nm:'수분 크림 80ml',brand:'○○스킨',pr:'21,000원',by:'seoyeon',q:'겨울에 이거 하나면 끝',yr:'3통째'},
+ {id:40,cat:'뷰티',p:'tube',nm:'선크림 무기자차',brand:'○○뷰티',pr:'18,000원',by:'minji',q:'눈 안 따가워요'},
+ {id:41,cat:'패션',p:'shoe',nm:'흰 운동화 클래식',brand:'○○슈즈',pr:'89,000원',by:'doyun',q:'어디에나 다 어울림',yr:'2켤레째'},
+ {id:42,cat:'패션',p:'watch',nm:'메탈 손목시계',brand:'○○워치',pr:'119,000원',by:'junho',q:'10년 차인데 멀쩡'},
+ {id:43,cat:'집꾸미기',p:'plant',nm:'몬스테라 화분',brand:'○○가든',pr:'35,000원',by:'hana',q:'물 일주일에 한 번이면 됨'},
+ {id:44,cat:'집꾸미기',p:'room',nm:'원룸 패브릭 소파',brand:'○○퍼니처',pr:'289,000원',by:'seoyeon',q:'좁은 방에 딱 맞아요'},
+ {id:45,cat:'영화·드라마',p:'cinema',nm:'○○ 시리즈 정주행',brand:'드라마 · 16부작',by:'doyun',q:'주말 이틀이 사라짐'},
+ {id:46,cat:'영화·드라마',p:'cinema',nm:'영화 ○○ (2019)',brand:'영화 · 132분',by:'minji',q:'두 번 봤는데 두 번 다 울었어요'},
+ {id:47,cat:'영화·드라마',p:'cinema',nm:'○○관 맨 뒷줄 가운데',brand:'영화관',by:'hana',q:'소리가 제일 좋은 자리'},
+ {id:48,cat:'웹툰·책',p:'book',nm:'소설 ○○',brand:'책',by:'seoyeon',q:'한 번 펴면 못 덮어요'},
+ {id:49,cat:'앱',p:'app',nm:'메모 앱 ○○',brand:'앱 · 무료',by:'minji',q:'열자마자 바로 쓸 수 있음'},
+ {id:50,cat:'앱',p:'app',nm:'운동 기록 앱 ○○',brand:'앱 · 무료',by:'junho',q:'1년째 매일 켬',yr:'1년째 씀'},
+ {id:51,cat:'여행',p:'street',nm:'전주 ○○골목',brand:'전북 전주',by:'doyun',q:'저녁 7시 불 켜질 때'},
+ {id:52,cat:'반려동물',p:'dog',nm:'강아지 산책 줄 ○○',brand:'○○펫',pr:'27,000원',by:'hana',q:'안 엉키고 가벼워요'},
+ {id:53,cat:'반려동물',p:'dog',nm:'동물병원 ○○ (마포)',brand:'서울 마포구',by:'seoyeon',q:'설명을 끝까지 해 주세요',yr:'3년째 다님'},
+ {id:60,cat:'맛집',p:'ramen',nm:'합정 ○○국밥',brand:'서울 마포구',by:'junho',q:'새벽 2시에도 따뜻해요',yr:'7년째 단골'},
+ {id:61,cat:'맛집',p:'bread',nm:'연희동 ○○베이글',brand:'서울 서대문구',by:'hana',q:'오픈 30분이면 다 팔려요'},
+ {id:62,cat:'맛집',p:'salad',nm:'강남역 ○○포케',brand:'서울 강남구',by:'seoyeon',q:'점심 10분 컷, 배부름'},
+ {id:63,cat:'카페',p:'latte',nm:'익선동 ○○다방',brand:'서울 종로구',by:'minji',q:'한옥 마당 자리가 명당'},
+ {id:64,cat:'카페',p:'cafe',nm:'문래 ○○커피',brand:'서울 영등포구',by:'doyun',q:'노트북 하기 제일 좋아요',yr:'1년째 단골'},
+ {id:65,cat:'카페',p:'cafe2',nm:'제주 ○○카페',brand:'제주 애월',by:'hana',q:'창밖이 다 바다'},
+ {id:66,cat:'선물',p:'candle',nm:'핸드워시 선물 세트',brand:'○○배스',by:'seoyeon',q:'집들이 선물 1순위'},
+ {id:67,cat:'선물',p:'gift',nm:'수제 쿠키 상자',brand:'○○베이커리',by:'minji',q:'회사에 돌리면 다 물어봐요'},
+ {id:68,cat:'선물',p:'tube',nm:'핸드크림 3종 세트',brand:'○○뷰티',by:'hana',q:'2만 원대 실패 없는 선물'},
+ {id:69,cat:'물건',p:'head',nm:'무선 이어폰 ○○',brand:'○○오디오',by:'doyun',q:'지하철에서 소음이 싹',yr:'2년째 씀'},
+ {id:70,cat:'물건',p:'watch',nm:'보조배터리 10000mAh',brand:'○○전자',by:'minji',q:'가볍고 두 번 충전'},
+ {id:71,cat:'물건',p:'lamp',nm:'책상 스탠드 ○○',brand:'○○라이트',by:'seoyeon',q:'눈이 덜 피곤해요',yr:'3년째 씀'},
+ {id:72,cat:'뷰티',p:'cream',nm:'클렌징 오일 ○○',brand:'○○스킨',by:'hana',q:'화장이 한 번에 지워져요',yr:'5통째'},
+ {id:73,cat:'뷰티',p:'tube',nm:'립밤 ○○',brand:'○○뷰티',by:'minji',q:'가방마다 하나씩'},
+ {id:74,cat:'뷰티',p:'cream',nm:'바디로션 ○○',brand:'○○바디',by:'seoyeon',q:'향이 오래 안 가서 좋아요'},
+ {id:75,cat:'패션',p:'shoe',nm:'러닝화 ○○',brand:'○○스포츠',by:'junho',q:'결국 이걸로 돌아와요',yr:'3켤레째'},
+ {id:76,cat:'패션',p:'watch',nm:'캔버스 토트백',brand:'○○백',by:'hana',q:'노트북까지 다 들어가요'},
+ {id:77,cat:'패션',p:'shoe',nm:'겨울 부츠 ○○',brand:'○○슈즈',by:'seoyeon',q:'눈 와도 안 미끄러워요',yr:'2년째 씀'},
+ {id:78,cat:'집꾸미기',p:'candle',nm:'디퓨저 ○○',brand:'○○홈',by:'minji',q:'현관에 두면 손님마다 물어봐요'},
+ {id:79,cat:'집꾸미기',p:'lamp',nm:'간접 조명 ○○',brand:'○○라이트',by:'doyun',q:'방이 호텔처럼'},
+ {id:80,cat:'집꾸미기',p:'plant',nm:'스투키 화분',brand:'○○가든',by:'hana',q:'한 달에 물 한 번'},
+ {id:81,cat:'영화·드라마',p:'cinema',nm:'다큐 ○○',brand:'다큐 · 6부작',by:'junho',q:'보고 나서 며칠 생각남'},
+ {id:82,cat:'영화·드라마',p:'cinema',nm:'애니메이션 ○○',brand:'영화 · 105분',by:'seoyeon',q:'어른이 더 울어요'},
+ {id:83,cat:'영화·드라마',p:'cinema',nm:'예능 ○○ 시즌1',brand:'예능 · 12회',by:'minji',q:'밥 먹을 때 틀어 놓기 딱'},
+ {id:84,cat:'웹툰·책',p:'comic',nm:'웹툰 ○○ (완결)',brand:'웹툰 · 120화',by:'doyun',q:'이틀 밤 샜어요'},
+ {id:85,cat:'웹툰·책',p:'book',nm:'에세이 ○○',brand:'책',by:'hana',q:'잠 안 올 때 한 꼭지씩'},
+ {id:86,cat:'웹툰·책',p:'comic',nm:'웹툰 ○○ (연재 중)',brand:'웹툰 · 매주 화요일',by:'minji',q:'화요일만 기다려요'},
+ {id:87,cat:'앱',p:'app',nm:'가계부 앱 ○○',brand:'앱 · 무료',by:'doyun',q:'광고 없고 3초면 기록 끝',yr:'2년째 씀'},
+ {id:88,cat:'앱',p:'app',nm:'지하철 앱 ○○',brand:'앱 · 무료',by:'junho',q:'막차 알림이 살렸어요'},
+ {id:89,cat:'앱',p:'app',nm:'사진 정리 앱 ○○',brand:'앱 · 무료',by:'seoyeon',q:'폰 용량 10GB 확보'},
+ {id:90,cat:'여행',p:'beach',nm:'강릉 ○○해변',brand:'강원 강릉',by:'minji',q:'아침 7시가 진짜'},
+ {id:91,cat:'여행',p:'tent',nm:'가평 ○○캠핑장',brand:'경기 가평',by:'junho',q:'화장실이 깨끗해요',yr:'4년째 감'},
+ {id:92,cat:'여행',p:'street',nm:'경주 ○○길',brand:'경북 경주',by:'hana',q:'밤 산책이 제일 좋아요'},
+ {id:93,cat:'반려동물',p:'dog',nm:'고양이 숨숨집 ○○',brand:'○○펫',by:'seoyeon',q:'들어가서 안 나와요'},
+ {id:94,cat:'반려동물',p:'dog',nm:'강아지 간식 ○○',brand:'○○펫',by:'doyun',q:'이것만 보면 앉아요',yr:'3년째 삼'},
+ {id:95,cat:'반려동물',p:'dog',nm:'애견 카페 ○○ (성수)',brand:'서울 성동구',by:'hana',q:'큰 개도 같이 놀 수 있어요'},
+];
+const MORE_DEALS=[
+ {s:'○○문고',c:'#2f5d8a',d:'책 2권 사면 10% 더',code:'BOOK10',v:41},
+ {s:'○○펫',c:'#7a5c3e',d:'사료 첫 주문 무료 배송',code:'링크로 바로',v:29},
+ {s:'○○캠핑',c:'#3d6b4f',d:'텐트 겨울 할인 15%',code:'WINTER15',v:22},
+];
+const COLS=[
+ {k:'c1',p:'gift',t:'부모님 선물 BEST',by:'seoyeon',cats:['선물','뷰티']},
+ {k:'c2',p:'candle',t:'3만 원 아래 향초',by:'hana',cats:['선물','집꾸미기']},
+ {k:'c3',p:'watch',t:'남친 선물 실패 없는',by:'junho',cats:['패션','물건']},
+ {k:'c4',p:'tube',t:'회사 동료 선물',by:'seoyeon',cats:['뷰티','선물']},
+ {k:'c5',p:'bread',t:'먹는 선물',by:'minji',cats:['맛집']},
+ {k:'c6',p:'plant',t:'집들이 선물',by:'hana',cats:['집꾸미기']},
+ {k:'c7',p:'tent',t:'캠핑 10년 차 장비',by:'junho',cats:['여행','물건']},
+ {k:'c8',p:'cafe2',t:'성수 카페 지도',by:'hana',cats:['카페']},
+ {k:'c9',p:'comic',t:'밤새 본 완결 웹툰',by:'doyun',cats:['웹툰·책']},
+ {k:'c10',p:'kfood',t:'혼밥 맛집',by:'minji',cats:['맛집']},
+ {k:'c11',p:'room',t:'원룸 꾸미기',by:'seoyeon',cats:['집꾸미기']},
+ {k:'c12',p:'beach',t:'숨은 명소',by:'minji',cats:['여행']},
+ {k:'c13',p:'latte',t:'비 오는 날에',by:'hana',cats:['카페','영화·드라마']},
+ {k:'c14',p:'shoe',t:'평생 쓰는',by:'junho',cats:['패션','물건']},
+ {k:'c15',p:'salad',t:'야식 대신 가벼운',by:'minji',cats:['맛집']},
+ {k:'c16',p:'cinema',t:'두 번 보는 영화',by:'doyun',cats:['영화·드라마']},
+];
+const RAILK={gift:['c1','c2','c3','c4','c5','c6'],col:['c7','c8','c9','c10','c11'],mood:['c12','c13','c14','c15','c16']};
+
 let saved=new Set(JSON.parse(localStorage.getItem('jjinchu2')||'[]'));
+let posts=JSON.parse(localStorage.getItem('jj_posts')||'[]');
+let votes=JSON.parse(localStorage.getItem('jj_votes')||'{}');
+let me=JSON.parse(localStorage.getItem('jj_me')||'null');
+const save=()=>{localStorage.setItem('jj_posts',JSON.stringify(posts));localStorage.setItem('jj_votes',JSON.stringify(votes));localStorage.setItem('jj_me',JSON.stringify(me))};
+
+/* 모든 찐추를 한 모양으로 */
+const hash=n=>{let h=7;for(const c of String(n))h=(h*31+c.charCodeAt(0))%9973;return h};
+function norm(x){
+  const o={...x};
+  o.cat=o.cat||CATOF[o.id]||'물건';
+  if(!o.nm){o.nm=(o.say||'').split(/[.!]/)[0].slice(0,24)}
+  if(!o.q){o.q=o.say||''}
+  if(!o.brand){o.brand=o.cat}
+  if(!o.sc){o.sc=(4.3+(hash(o.id)%7)/10).toFixed(1)}
+  if(!o.n){o.n=String(20+hash(o.id*3)%300)}
+  o.base=Math.round(+o.n/4)+(hash(o.id)%9);
+  return o;
+}
+function allItems(){
+  return [...posts.map(norm),...TOP.map(x=>norm({...x,pick:1})),...FEED.filter(f=>!f.mail).map(norm),...EXTRA.map(x=>norm({...x,pick:1}))];
+}
+const byId=id=>allItems().find(x=>x.id==id);
+const imgOf=(x,w,h)=>x.img?x.img:U(P[x.p]||P[CATP[x.cat]],w,h);
+const nameOf=k=>NAME[k]||k;
+const faceOf=(k,s=60)=>F[k]?U(F[k],s,s):`data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' fill='#D8322A'/><text x='20' y='26' font-size='18' text-anchor='middle' fill='#fff' font-family='sans-serif' font-weight='700'>${String(k)[0]}</text></svg>`)}`;
+const STARS='★★★★★';
 const HEART='<svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
 const heartBtn=id=>`<button class="heart ${saved.has(id)?'on':''}" data-id="${id}" aria-label="담기">${HEART}</button>`;
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function itemCard(it,rank){
-  return `<div class="it">
-    <div class="ph"><img src="${U(P[it.p],500,625)}">
-      ${it.badge?`<span class="badge ${rank===1?'hot':''}">${it.badge}</span>`:''}
+  return `<div class="it" data-go="${it.id}">
+    <div class="ph"><img src="${imgOf(it,500,625)}">
+      ${it.badge?`<span class="badge ${rank===1?'hot':''}">${esc(it.badge)}</span>`:(it.pick?`<span class="badge">찐추 추천</span>`:'')}
       ${heartBtn(it.id)}
       ${rank?`<span class="rank">${rank}</span>`:''}
     </div>
     <div class="meta">
-      <div class="brand">${it.brand}</div>
-      <div class="nm">${it.nm}</div>
+      <div class="brand">${esc(it.brand)}</div>
+      <div class="nm">${esc(it.nm)}</div>
       ${it.pr?`<div class="pr">${it.pr}${it.was?`<s>${it.was}</s><em>${it.off}</em>`:''}</div>`:''}
-      ${it.sc?`<div class="sc"><span class="stars">★★★★★</span>${it.sc}<small>· 써 본 사람 ${it.n}명</small></div>`:''}
-      <div class="q"><img src="${U(F[it.by],60,60)}">"${it.q}"</div>
+      ${it.sc?`<div class="sc"><span class="stars">${STARS}</span>${it.sc}<small>· 써 본 사람 ${it.n}명</small></div>`:''}
+      <div class="q"><img src="${faceOf(it.by)}">"${esc(it.q)}"</div>
     </div></div>`;
 }
 function feedCard(f){
   if(f.mail) return `<div class="mail">
     <div class="pics"><img src="${U(P.candle,140,176)}"><img src="${U(P.head,140,176)}"><img src="${U(P.ramen,140,176)}"></div>
     <small>MORNING 찐추</small><h4>출근길에 보는<br>찐추 5개</h4>
-    <form onsubmit="toast('시험 화면이라 메일은 안 가요');return false"><input type="email" placeholder="메일 주소"><button>매일 아침 받기 →</button></form>
+    <form onsubmit="mailSub(event,this)"><input type="email" placeholder="메일 주소" required><button>매일 아침 받기 →</button></form>
     <p>무료 · 언제든 그만 받기</p></div>`;
-  return `<div class="mc">
-    <div class="ph"><img src="${U(P[f.p],500,f.h)}" style="aspect-ratio:500/${f.h}">${heartBtn(f.id)}${f.yr?`<span class="yr">${f.yr}</span>`:''}</div>
+  const x=norm(f);
+  const say=f.say||(x.nm+' — "'+x.q+'"');
+  const tags=f.tags||[x.cat];
+  return `<div class="mc" data-go="${x.id}">
+    <div class="ph"><img src="${imgOf(x,500,f.h||600)}" style="aspect-ratio:500/${f.h||600};object-fit:cover">${heartBtn(x.id)}${x.yr?`<span class="yr">${esc(x.yr)}</span>`:''}</div>
     <div class="body">
-      <div class="who"><img src="${U(F[f.by],60,60)}">${NAME[f.by]} <span>· 2시간 전</span></div>
-      <div class="say">${f.say}</div>
-      <div class="tags">${f.tags.map(t=>`<span>#${t}</span>`).join('')}</div>
+      <div class="who"><img src="${faceOf(x.by)}">${esc(nameOf(x.by))} <span>· ${x.mine?'방금':'2시간 전'}</span></div>
+      <div class="say">${esc(say)}</div>
+      <div class="sc"><span class="stars">${STARS}</span> ${x.sc} <small>· 써 본 사람 ${x.n}명</small></div>
+      <div class="tags">${tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div>
     </div></div>`;
 }
 function rail(k){
-  document.getElementById('rail').innerHTML=RAIL[k].map(([p,t,s])=>`<a class="rc" href="#"><img src="${U(P[p],520,680)}"><div class="t"><b>${t}</b><span>${s}</span></div></a>`).join('');
+  document.getElementById('rail').innerHTML=RAILK[k].map(ck=>{const c=COLS.find(z=>z.k===ck);return `<a class="rc" href="#/col/${c.k}"><img src="${U(P[c.p],520,680)}"><div class="t"><b>${c.t}</b><span>${nameOf(c.by)} · 찐추 ${colItems(c).length}개</span></div></a>`}).join('');
+}
+const colItems=c=>allItems().filter(x=>c.cats.includes(x.cat));
+let sortNew=false;
+function toggleSort(){sortNew=!sortNew;document.getElementById('sortBtn').textContent=sortNew?'정렬: 새로 올라온 순 ▾':'정렬: 많이 저장된 순 ▾';renderFeed()}
+function renderFeed(){
+  let list=[...posts,...FEED];
+  if(!sortNew){const mail=list.find(f=>f.mail);list=list.filter(f=>!f.mail).sort((a,b)=>+norm(b).n-+norm(a).n);list.splice(3,0,mail)}
+  document.getElementById('masonry').innerHTML=list.map(feedCard).join('');
 }
 function render(){
-  document.getElementById('cats').innerHTML=CATS.map(([n,p])=>`<a class="cat" href="#"><div class="c"><img src="${U(P[p],200,200)}"></div>${n}</a>`).join('');
-  document.getElementById('top5').innerHTML=TOP.map((it,i)=>itemCard(it,i+1)).join('');
-  document.getElementById('masonry').innerHTML=FEED.map(feedCard).join('');
+  document.getElementById('cats').innerHTML=CATS.map(([n,p])=>{const c=n==='영화'?'영화·드라마':n;return `<a class="cat" href="#/c/${c}"><div class="c"><img src="${U(P[p],200,200)}"></div>${n}</a>`}).join('');
+  document.getElementById('top5').innerHTML=TOP.map(x=>norm({...x,pick:1})).map((it,i)=>itemCard(it,i+1)).join('');
+  renderFeed();
   document.getElementById('people').innerHTML=PEOPLE.map(p=>`<div class="pp">
-    <div class="grid">${p.ph.map(x=>`<img src="${U(P[x],400,400)}">`).join('')}</div>
-    <div class="info"><img src="${U(F[p.k],100,100)}"><div><b>${NAME[p.k]}의 찐추</b><p>${p.t}</p><p>${p.n}</p></div>
-    <button class="pill line" onclick="this.textContent=this.textContent==='팔로우'?'팔로잉':'팔로우'">팔로우</button></div></div>`).join('');
-  document.getElementById('dealGrid').innerHTML=DEALS.map(d=>`<div class="dl">
-    <div class="lg" style="background:${d.c}">${d.s[0]==='○'?'○':d.s[0]}</div>
-    <div class="t"><b>${d.s}</b><span>${d.d}</span><br><span class="code">${d.code}</span></div>
-    <button class="vote" onclick="const s=this.querySelector('i');s.textContent=+s.textContent+1">▲<i style="font-style:normal">${d.v}</i>됐다</button></div>`).join('');
-  rail('gift');
+    <a class="grid" href="#/p/${p.k}">${p.ph.map(x=>`<img src="${U(P[x],400,400)}">`).join('')}</a>
+    <div class="info"><a href="#/p/${p.k}"><img src="${U(F[p.k],100,100)}"></a><a href="#/p/${p.k}"><b>${NAME[p.k]}의 찐추</b><p>${p.t}</p><p>${p.n}</p></a>
+    ${followBtn(p.k)}</div></div>`).join('');
+  document.getElementById('dealGrid').innerHTML=DEALS.map(dealCard).join('');
+  rail(document.querySelector('#tabs2 .on')?.dataset.k||'gift');
+  renderMe();
   renderMine();
+}
+let follows=new Set(JSON.parse(localStorage.getItem('jj_follow')||'[]'));
+const followBtn=k=>`<button class="pill line" data-follow="${k}">${follows.has(k)?'팔로잉':'팔로우'}</button>`;
+let dv=JSON.parse(localStorage.getItem('jj_dv')||'[]');
+const dealCard=d=>`<div class="dl">
+    <div class="lg" style="background:${d.c}">${d.s[0]==='○'?'○':d.s[0]}</div>
+    <div class="t"><b>${d.s}</b><span>${d.d}</span><br><span class="code" title="눌러서 복사" style="cursor:pointer" onclick="navigator.clipboard?.writeText('${d.code}');toast('${d.code} 복사했어요')">${d.code}</span></div>
+    <button class="vote" data-deal="${d.s}">▲<i style="font-style:normal">${d.v+(dv.includes(d.s)?1:0)}</i>됐다</button></div>`;
+function renderMe(){
+  document.getElementById('meBox').innerHTML=me
+    ?`<a class="me ghost" href="#/mine"><img src="${faceOf(me.name)}">${esc(me.name)}님</a>`
+    :`<a class="ghost" href="#" onclick="openLogin();return false">로그인</a>`;
 }
 function renderMine(){
   document.getElementById('cnt').textContent=saved.size;
   document.getElementById('cnt2').textContent=saved.size;
-  const all=[...TOP,...FEED.filter(f=>!f.mail)];
-  const list=all.filter(x=>saved.has(x.id));
-  document.getElementById('mineArea').innerHTML=list.length
-    ?`<section><div class="masonry">${list.map(x=>x.say?feedCard(x):feedCard({id:x.id,p:x.p,h:600,by:x.by,say:x.nm+' — "'+x.q+'"',tags:[x.brand]})).join('')}</div></section>`
-    :`<div class="empty">아직 담은 찐추가 없어요.<br>마음에 드는 사진의 하트를 누르면 여기에 모여요.</div>`;
+  if(me){document.getElementById('myName').textContent=me.name+'의 찐추';document.getElementById('myAv').textContent=me.name[0]}
+  document.getElementById('urlbox').innerHTML=`${location.host}${location.pathname.replace(/index\.html$/,'')}#/p/<b>${esc(me?me.name:'내이름')}</b> <span>· 이 주소만 보내면 친구가 바로 봐요</span>`;
+  const all=allItems();
+  const mineP=posts.map(norm);
+  const list=all.filter(x=>saved.has(x.id)&&!x.mine);
+  document.getElementById('mineArea').innerHTML=
+    (mineP.length?`<section><div class="st"><h2>내가 올린 찐추</h2><small>${mineP.length}개</small></div><div class="masonry">${posts.map(feedCard).join('')}</div></section>`:'')+
+    (list.length
+    ?`<section><div class="st"><h2>담아 둔 찐추</h2><small>${list.length}개</small></div><div class="masonry">${list.map(x=>feedCard(x)).join('')}</div></section>`
+    :`<div class="empty">아직 담은 찐추가 없어요.<br>마음에 드는 사진의 하트를 누르면 여기에 모여요.<br><br><button class="pill hot" onclick="openPost()">+ 내 찐추 올리기</button></div>`);
 }
+
+/* 랭킹 */
+function rankOf(cat){
+  const v=votes[cat]||[];
+  return allItems().filter(x=>x.cat===cat).map(x=>({...x,votes:x.base+(v.includes(x.id)?1:0)})).sort((a,b)=>b.votes-a.votes);
+}
+function badgeOf(list,i){
+  if(list.length<2||list[0].votes<25) return '';
+  if(i===0&&list[0].votes>list[1].votes) return '<span class="bdg">랭킹 1위</span>';
+  if(i<10&&i>0) return '<span class="bdg g">상위 10</span>';
+  return '';
+}
+
+/* 화면 바꾸기 */
+const $pg=()=>document.getElementById('pgIn');
+function show(which){
+  document.getElementById('home').style.display=which==='home'?'block':'none';
+  document.getElementById('mine').style.display=which==='mine'?'block':'none';
+  document.getElementById('pg').style.display=which==='pg'?'block':'none';
+}
+function head(crumb,title,sub,acts=''){
+  return `<div class="ph1"><div class="crumb"><a href="#/">찐추</a> › ${crumb}</div><h1>${title}</h1>${sub?`<p>${sub}</p>`:''}${acts?`<div class="acts">${acts}</div>`:''}</div>`;
+}
+function catChips(cur){
+  return `<div class="chips">${CATN.map(c=>`<a href="#/c/${c}" class="${c===cur?'on':''}">${c}</a>`).join('')}</div>`;
+}
+const PAGES={
+ c(cat){
+  const all=allItems().filter(x=>x.cat===cat);
+  const picks=all.filter(x=>x.pick).sort((a,b)=>b.sc-a.sc);
+  const ppl=all.filter(x=>!x.pick);
+  const r=rankOf(cat);
+  return head(cat,'찐추가 고른 '+cat,`찐추가 직접 써 보고, 가 보고 고른 ${cat} ${picks.length}개`,`<a class="pill line" href="#/rank/${cat}">${cat} 랭킹</a>`)+catChips(cat)+
+   `<section><div class="grid4">${picks.map((x,i)=>itemCard(x,i+1)).join('')}</div></section>`+
+   `<div class="rkbox"><div><b>${cat} 랭킹 1위는 지금 "${esc(r[0]?.nm||'-')}"</b><p>${r[0]?.votes||0}표 · 한 사람당 3표까지 뽑을 수 있어요</p></div><a class="pill hot" href="#/rank/${cat}">투표하러 가기 →</a></div>`+
+   `<section><div class="st"><h2>써 본 사람들이 올린 ${cat}</h2><small>${ppl.length}개</small><a class="all" href="#" onclick="openPost('${cat}');return false">+ 나도 올리기</a></div>${ppl.length?`<div class="masonry">${ppl.map(x=>feedCard(x)).join('')}</div>`:`<div class="empty">아직 올라온 ${cat} 찐추가 없어요.</div>`}</section>`;
+ },
+ rank(cat){
+  if(!cat){
+   return head('랭킹','찐추 랭킹','분야마다 랭킹 하나. 써 본 사람들이 한 사람당 3표씩 뽑아요. 돈으로는 순위를 못 사요.',`<a class="pill line" href="#/trust">점수·순위 매기는 법</a>`)+
+    `<section><div class="rkl">${CATN.map(c=>{const r=rankOf(c);const tot=r.reduce((a,b)=>a+b.votes,0);return `<a class="rkc" href="#/rank/${c}"><small>${c}</small><h3>${c} 찐추 BEST</h3><ol>${r.slice(0,3).map((x,i)=>`<li><i>${i+1}</i><img src="${imgOf(x,80,80)}">${esc(x.nm)}<em>${x.votes}표</em></li>`).join('')}</ol><p style="font-size:13px;color:var(--sub);margin-top:10px">후보 ${r.length}개 · 모두 ${tot}표</p></a>`}).join('')}</div></section>`;
+  }
+  const r=rankOf(cat);const mv=votes[cat]||[];
+  return head(`<a href="#/rank">랭킹</a> › ${cat}`,`${cat} 찐추 BEST`,`후보 ${r.length}개 · 표가 많은 순서 · 25표가 넘고 2위보다 앞서야 "랭킹 1위" 배지를 받아요`)+catChips(cat).replace(/#\/c\//g,'#/rank/')+
+   `<section>${r.map((x,i)=>`<div class="row1"><div class="no">${i+1}</div><img src="${imgOf(x,200,200)}" data-go="${x.id}" style="cursor:pointer">
+     <div class="tx"><b data-go="${x.id}" style="cursor:pointer">${esc(x.nm)}</b>${badgeOf(r,i)}<p>${esc(x.brand)} · ${esc(nameOf(x.by))}의 찐추 · "${esc(x.q)}"</p><div class="sc2"><span class="stars">${STARS}</span> ${x.sc} <small style="color:var(--sub);font-weight:500">· 써 본 사람 ${x.n}명</small></div></div>
+     <div class="vt"><strong>${x.votes}</strong><span>표</span><button class="${mv.includes(x.id)?'on':''}" data-vote="${cat}|${x.id}">${mv.includes(x.id)?'✓ 뽑음':'▲ 뽑기'}</button></div></div>`).join('')}
+   <div class="ballot">내 표 ${[0,1,2].map(i=>`<i class="${mv[i]?'on':''}">${i+1}</i>`).join('')} ${3-mv.length}표 남음</div></section>`;
+ },
+ col(k){
+  if(!k) return head('모음집','모음집','한 사람이 주제 하나로 묶은 찐추')+`<section><div class="grid4">${COLS.map(c=>`<a class="rc" href="#/col/${c.k}"><img src="${U(P[c.p],520,680)}"><div class="t"><b>${c.t}</b><span>${nameOf(c.by)} · 찐추 ${colItems(c).length}개</span></div></a>`).join('')}</div></section>`;
+  const c=COLS.find(z=>z.k===k); if(!c) return PAGES.nf();
+  return head(`<a href="#/col">모음집</a> › ${c.t}`,c.t,`${nameOf(c.by)}이(가) 묶은 찐추 ${colItems(c).length}개`,followBtn(c.by)+`<a class="pill line" href="#/p/${c.by}">${nameOf(c.by)}의 찐추 전부 보기</a>`)+
+   `<section><div class="masonry">${colItems(c).map(x=>feedCard(x)).join('')}</div></section>`;
+ },
+ deals(){
+  return head('할인','사기 전에 할인부터','써 본 사람들이 "됐다"를 누른 순서. 코드를 누르면 복사돼요.')+`<section><div class="deals">${[...DEALS,...MORE_DEALS].map(dealCard).join('')}</div></section>`;
+ },
+ p(k){
+  const pp=PEOPLE.find(z=>z.k===k);const list=allItems().filter(x=>x.by===k);
+  if(!pp&&!list.length) return PAGES.nf();
+  return `<div class="ph1" style="display:flex;gap:20px;align-items:center"><img src="${faceOf(k,200)}" style="width:110px;height:110px;border-radius:50%"><div><div class="crumb"><a href="#/">찐추</a> › 사람</div><h1>${esc(nameOf(k))}의 찐추</h1><p>${pp?pp.t+' · '+pp.n:'찐추 '+list.length}</p><div class="acts">${followBtn(k)}<button class="pill line" onclick="navigator.clipboard?.writeText(location.href);toast('주소를 복사했어요')">링크 복사</button></div></div></div>`+
+   `<section><div class="masonry">${list.map(x=>feedCard(x)).join('')}</div></section>`;
+ },
+ i(id){
+  const x=byId(id); if(!x) return PAGES.nf();
+  const same=allItems().filter(z=>z.cat===x.cat&&z.id!=x.id).slice(0,4);
+  const r=rankOf(x.cat);const ri=r.findIndex(z=>z.id==x.id);
+  return `<div class="item"><div class="big"><img src="${imgOf(x,900,900)}"></div><div>
+    <div class="crumb" style="font-size:13px;color:var(--sub);font-weight:600"><a href="#/">찐추</a> › <a href="#/c/${x.cat}">${x.cat}</a></div>
+    <div class="brand" style="margin-top:14px;font-weight:800;color:var(--sub);font-size:13px">${esc(x.brand)}</div>
+    <h1>${esc(x.nm)}</h1>
+    <div style="margin-top:12px;font-weight:800"><span class="stars">${STARS}</span> ${x.sc} <span style="color:var(--sub);font-weight:500">· 써 본 사람 ${x.n}명 · ${x.cat} 랭킹 ${ri+1}위 (${r[ri].votes}표)</span></div>
+    ${x.pr?`<div style="font-size:26px;font-weight:900;margin-top:14px">${x.pr}</div>`:''}
+    <div class="q2">"${esc(x.q)}"${x.yr?`<div style="font-size:14px;color:var(--sub);margin-top:8px">${esc(x.yr)}</div>`:''}</div>
+    <a class="who" href="#/p/${x.by}"><img src="${faceOf(x.by)}">${esc(nameOf(x.by))}의 찐추 →</a>
+    <div class="acts" style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
+      <button class="pill hot" data-save="${x.id}">${saved.has(x.id)?'♥ 담았어요':'♡ 내 찐추에 담기'}</button>
+      <a class="pill line" href="#/rank/${x.cat}">랭킹에서 뽑기</a>
+      <button class="pill line" onclick="navigator.clipboard?.writeText(location.href);toast('주소를 복사했어요')">공유</button>
+      ${x.mine?`<button class="pill line" onclick="delPost(${x.id})">지우기</button>`:''}
+    </div></div></div>
+    <section><div class="st"><h2>${x.cat} 찐추 더 보기</h2><a class="all" href="#/c/${x.cat}">전부 →</a></div><div class="grid4">${same.map(z=>itemCard(z)).join('')}</div></section>`;
+ },
+ s(q){
+  const k=q.toLowerCase();
+  const list=allItems().filter(x=>[x.nm,x.q,x.brand,x.cat,nameOf(x.by),x.say,(x.tags||[]).join(' ')].join(' ').toLowerCase().includes(k));
+  return head('찾기',`"${esc(q)}" 찐추 ${list.length}개`,list.length?'':'아직 없어요. 처음으로 올려 보세요.',`<button class="pill dark" onclick="openPost()">+ 찐추 올리기</button>`)+catChips('')+
+   `<section><div class="masonry">${list.map(x=>feedCard(x)).join('')}</div></section>`;
+ },
+ trust(){return head('믿을 수 있게','점수와 순위는 이렇게 매겨요','')+`<div class="txt">
+  <h3>별점은 써 본 사람만</h3><p>찐추를 올린 사람과, 그걸 담고 "나도 써 봤다"를 누른 사람만 별점을 줄 수 있어요. 모르는 사람의 후기는 세지 않아요.</p>
+  <h3>순위는 투표로</h3><p>분야마다 랭킹이 하나 있고, 한 사람이 한 랭킹에 3표까지 뽑아요. 한 표는 모두 똑같이 1점이에요. 최근 표가 더 무겁게 들어가요.</p>
+  <h3>돈으로는 못 사요</h3><p>가게나 회사가 돈을 내고 순위·별점·배지를 살 수 없어요. 광고는 따로 "광고" 표시를 붙이고 랭킹에는 넣지 않아요.</p>
+  <h3>링크로 사도 값은 똑같아요</h3><p>일부 링크는 쿠팡 파트너스 같은 수수료 링크예요. 사는 사람이 내는 값은 같고, 수수료는 순위에 아무 영향이 없어요.</p>
+  <h3>이상하면 알려 주세요</h3><p><a href="#/report" style="text-decoration:underline">신고하기</a>로 보내 주시면 다 읽어 봐요.</p></div>`},
+ badges(){return head('<a href="#/trust">믿을 수 있게</a> › 배지','찐추 배지 받는 법','')+`<div class="txt">
+  <ul><li><b>랭킹 1위</b> — 그 분야 랭킹 맨 위. 25표가 넘고 2위보다 앞서야 해요. 매일 다시 확인해요.</li>
+  <li><b>상위 10</b> — 랭킹 10위 안. 떨어지면 배지도 빠져요.</li>
+  <li><b>올해의 찐추</b> — 연말 투표가 끝났을 때 그 분야 1위. 평생 남아요.</li>
+  <li><b>우리 동네 최고</b> — 한 동네 모든 분야를 통틀어 1위.</li>
+  <li><b>후보</b> — 지금 투표 중인 랭킹에 올라 있어요.</li></ul>
+  <h3>배지는 돈으로 못 사요</h3><p>배지 그림은 그 가게의 찐추 페이지로 이어져서, 누가 뽑았는지 누구나 볼 수 있어요.</p></div>`},
+ biz(){return head('가게 사장님','사장님 가게, 찐추에서 관리하세요','손님들이 이미 찐추에 올리고 뽑고 있어요. 내 가게라고 확인하면 무료로 페이지를 관리할 수 있어요.',`<button class="pill hot" onclick="toast('가게 확인은 정식으로 열 때 시작해요')">내 가게 찾기</button>`)+`<div class="txt">
+  <h3>무료로 되는 것</h3><ul><li>손님 찐추에 답글 달기</li><li>영업시간·메뉴·가격·예약 방법 고치기</li><li>가게 사진 올리기</li><li>랭킹·배지 보기, QR 코드로 가게에 붙이기</li></ul>
+  <h3>확인하는 법</h3><p>가게 전화로 오는 번호, 또는 사업자등록증으로 내 가게인지 확인해요.</p>
+  <h3>순위는 못 바꿔요</h3><p>사장님도 순위·별점·배지를 바꿀 수 없어요. 광고는 따로 "광고" 표시가 붙어요.</p></div>`},
+ about(){return head('소개','찐추는 진짜 추천만 모아요','')+`<div class="txt"><p>단골 국밥집, 3년째 쓰는 이어폰, 두 번 본 영화. 모르는 사람 별점보다 내 사람의 한마디가 더 믿을 만하잖아요.</p><p>찐추는 내가 진짜 써 보고 가 본 것만 한 페이지에 모으고, 친구한테 링크 하나로 보내는 곳이에요. 남의 최애를 구경하다가 마음에 들면 하트로 담으면 돼요.</p></div>`},
+ mail(){return head('아침 메일','출근길에 보는 찐추 5개','매일 아침 7시, 어제 가장 많이 담긴 찐추 5개를 보내 드려요.')+`<div class="mail" style="max-width:420px">${feedCard({mail:true}).replace('<div class="mail">','').replace(/<\/div>$/,'')}</div>`},
+ faq(){return head('도움','자주 묻는 질문','')+`<div class="txt">
+  <h3>돈 내야 해요?</h3><p>아니요. 보기·담기·올리기·투표 모두 무료예요.</p>
+  <h3>내 찐추 페이지는 어떻게 만들어요?</h3><p>하트를 누르거나 "+ 찐추 올리기"로 하나만 올리면 생겨요. "링크 복사"로 친구한테 보내면 끝.</p>
+  <h3>별점은 누가 매겨요?</h3><p>써 본 사람만요. <a href="#/trust" style="text-decoration:underline">점수 매기는 법</a>을 보세요.</p>
+  <h3>지금 올린 건 어디 저장돼요?</h3><p>지금은 시험 화면이라 쓰고 있는 이 브라우저에만 저장돼요.</p></div>`},
+ report(){return head('도움','신고하기','광고 글, 가짜 후기, 잘못된 정보를 알려 주세요.')+`<form class="txt" onsubmit="event.preventDefault();this.reset();toast('접수했어요. 시험 화면이라 실제로 가지는 않아요')" style="display:grid;gap:12px;max-width:520px">
+  <select style="border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit"><option>광고 글 같아요</option><option>가짜 후기 같아요</option><option>정보가 틀려요</option><option>기타</option></select>
+  <textarea required placeholder="어떤 찐추인지, 무엇이 문제인지 적어 주세요" style="border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;height:120px"></textarea>
+  <button class="pill hot" style="height:48px">보내기</button></form>`},
+ contact(){return head('도움','문의','찐추에 하고 싶은 말이 있으면 남겨 주세요.')+`<form class="txt" onsubmit="event.preventDefault();this.reset();toast('받았어요. 시험 화면이라 실제로 가지는 않아요')" style="display:grid;gap:12px;max-width:520px">
+  <textarea required placeholder="하고 싶은 말" style="border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;height:140px"></textarea>
+  <button class="pill hot" style="height:48px">보내기</button></form>`},
+ nf(){return head('없음','페이지를 못 찾았어요','주소가 바뀌었거나 지워진 찐추예요.',`<a class="pill dark" href="#/">처음으로</a>`)},
+};
+function route(){
+  const h=decodeURIComponent(location.hash.replace(/^#\/?/,''));
+  const [a,...rest]=h.split('/');const arg=rest.join('/');
+  let on='#/';
+  if(!a){show('home');render();on='#/'}
+  else if(a==='mine'){if(!me){show('home');render();openLogin(()=>route());toast('로그인하면 내 찐추가 열려요');return}show('mine');renderMine();on=''}
+  else{
+    const f=PAGES[a]; show('pg');
+    $pg().innerHTML=f?f(arg):PAGES.nf();
+    on=a==='c'?'#/c/'+arg:a==='rank'?'#/rank':a==='col'?'#/col':a==='deals'?'#/deals':'';
+  }
+  document.querySelectorAll('#menu a').forEach(x=>x.classList.toggle('on',decodeURIComponent(x.getAttribute('href'))===on));
+  renderMe();document.getElementById('cnt').textContent=saved.size;
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+/* 누르기 */
 document.addEventListener('click',e=>{
-  const h=e.target.closest('.heart'); if(!h) return;
-  e.preventDefault();
-  const id=+h.dataset.id;
+  const h=e.target.closest('.heart');
+  if(h){
+    e.preventDefault();e.stopPropagation();
+    toggleSave(+h.dataset.id);return;
+  }
+  const sv=e.target.closest('[data-save]');
+  if(sv){toggleSave(+sv.dataset.save);sv.textContent=saved.has(+sv.dataset.save)?'♥ 담았어요':'♡ 내 찐추에 담기';return}
+  const vb=e.target.closest('[data-vote]');
+  if(vb){
+    const [cat,id]=vb.dataset.vote.split('|');const n=+id;
+    const v=votes[cat]=votes[cat]||[];
+    if(v.includes(n)){v.splice(v.indexOf(n),1);toast('표를 거뒀어요')}
+    else if(v.length>=3){toast('한 랭킹에 3표까지예요. 다른 걸 먼저 빼 주세요');return}
+    else{v.push(n);toast(`뽑았어요 (${3-v.length}표 남음)`)}
+    save();const y=scrollY;$pg().innerHTML=PAGES.rank(cat);window.scrollTo(0,y);return;
+  }
+  const fb=e.target.closest('[data-follow]');
+  if(fb){const k=fb.dataset.follow;follows.has(k)?follows.delete(k):follows.add(k);localStorage.setItem('jj_follow',JSON.stringify([...follows]));document.querySelectorAll(`[data-follow="${k}"]`).forEach(b=>b.textContent=follows.has(k)?'팔로잉':'팔로우');toast(follows.has(k)?`${nameOf(k)}님을 팔로우해요`:'팔로우를 끊었어요');return}
+  const db=e.target.closest('[data-deal]');
+  if(db){const k=db.dataset.deal;const i=db.querySelector('i');if(dv.includes(k)){dv=dv.filter(z=>z!==k);i.textContent=+i.textContent-1}else{dv.push(k);i.textContent=+i.textContent+1;toast('"됐다"를 눌렀어요')}localStorage.setItem('jj_dv',JSON.stringify(dv));return}
+  const g=e.target.closest('[data-go]');
+  if(g&&!e.target.closest('a,button,form,input')){location.hash='#/i/'+g.dataset.go}
+});
+function toggleSave(id){
   if(saved.has(id)){saved.delete(id);toast('내 찐추에서 뺐어요')}else{saved.add(id);toast('내 찐추에 담았어요')}
   localStorage.setItem('jjinchu2',JSON.stringify([...saved]));
   document.querySelectorAll(`.heart[data-id="${id}"]`).forEach(b=>{b.classList.toggle('on',saved.has(id));b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')});
   renderMine();
-});
+}
 document.getElementById('tabs2').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
   document.querySelectorAll('#tabs2 button').forEach(x=>x.classList.toggle('on',x===b));
   rail(b.dataset.k);
 });
-function go(p){document.getElementById('home').style.display=p==='home'?'block':'none';document.getElementById('mine').style.display=p==='mine'?'block':'none';window.scrollTo(0,0)}
-function copyLink(){navigator.clipboard?.writeText('https://jjinchu.com/내이름');toast('링크를 복사했어요 (시험 주소)')}
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim()){location.hash='#/s/'+encodeURIComponent(e.target.value.trim())}});
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key.toLowerCase()==='k'){e.preventDefault();document.getElementById('q').focus()}if(e.key==='Escape')closeDim()});
+
+/* 로그인·올리기 */
+function closeDim(){document.querySelectorAll('.dim').forEach(d=>d.classList.remove('on'));if(!me&&/^#\/mine/.test(location.hash)){window._after=null;history.replaceState(null,'','#/');route()}}
+document.querySelectorAll('.dim').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)closeDim()}));
+function openLogin(after){window._after=after;document.getElementById('dimLogin').classList.add('on');setTimeout(()=>document.getElementById('lgName').focus(),50)}
+function doLogin(e){
+  e.preventDefault();
+  me={name:document.getElementById('lgName').value.trim(),bio:document.getElementById('lgBio').value.trim()};
+  save();closeDim();renderMe();renderMine();toast(`${me.name}님, 반가워요`);
+  if(window._after){const f=window._after;window._after=null;f()}
+}
+let psStar=5;
+function drawStars(){document.getElementById('psStars').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" class="${i<=psStar?'on':''}" onclick="psStar=${i};drawStars()">★</button>`).join('')}
+function openPost(cat){
+  if(!me){openLogin(()=>openPost(cat));toast('먼저 이름을 정해 주세요');return}
+  document.getElementById('psCat').innerHTML=CATN.map(c=>`<option ${c===cat?'selected':''}>${c}</option>`).join('');
+  psStar=5;drawStars();
+  document.getElementById('dimPost').classList.add('on');
+  setTimeout(()=>document.getElementById('psName').focus(),50);
+}
+function doPost(e){
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const img=v('psImg');
+  const x={id:Date.now()%100000000+1000,mine:true,by:me.name,cat:v('psCat'),nm:v('psName'),q:v('psSay'),say:v('psName')+' — '+v('psSay'),yr:v('psYr'),sc:psStar.toFixed(1),n:'1',tags:[v('psCat')],h:600,img:/^https:\/\//.test(img)?img:'',p:CATP[v('psCat')]};
+  posts.unshift(x);save();closeDim();e.target.reset();
+  toast('올렸어요! 내 찐추에도 들어갔어요');
+  location.hash='#/i/'+x.id;
+}
+function delPost(id){posts=posts.filter(p=>p.id!==id);save();toast('지웠어요');location.hash='#/mine'}
+function mailSub(e,f){e.preventDefault();localStorage.setItem('jj_mail',f.querySelector('input').value);f.reset();toast('신청됐어요. 시험 화면이라 메일은 아직 안 가요')}
+function go(p){location.hash=p==='mine'?'#/mine':'#/'}
+function copyLink(){navigator.clipboard?.writeText(location.origin+location.pathname+'#/p/'+encodeURIComponent(me?me.name:'나'));toast('내 찐추 주소를 복사했어요')}
 let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
-render();
+route();
 </script>
 </body>
 </html>
