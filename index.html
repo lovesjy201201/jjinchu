@@ -301,10 +301,10 @@ const P={
     ${g.items.map(it=>`<tr><td>${it.rank}</td><td><a href="${goPk(slug,it.rank)}">${esc(it.name)}</a></td><td>${esc(pl?short(it.area):it.area)}</td><td>${esc(it.bestFor)}</td></tr>`).join('')}</tbody></table>
    ${g.items.map(it=>`<div class="pk" id="pk-${it.rank}">${photo(it)?`<figure class="ph"><img src="${photo(it)}" alt="${esc(it.name)}" loading="lazy">${credit(it)}</figure>`:''}<div class="hd"><div class="no">${it.rank}</div><div><h3>${esc(it.name)}</h3><div class="ar">${esc(it.area)}${(it.address||(it.tour&&it.tour.addr))?' · '+esc(it.address||it.tour.addr):''}</div>${it.bestFor?`<span class="bf">${esc(it.bestFor)}</span>`:''}</div></div>
      <div class="why">${esc(it.why)}</div>
-     ${(it.try||it.price)?`<dl>${it.try?`<dt>${pl?'대표 메뉴':'장르'}</dt><dd>${esc(it.try)}</dd>`:''}${it.price?`<dt>가격</dt><dd>${esc(it.price)}</dd>`:''}</dl>`:''}
+     ${(()=>{const t=it.tour||{};const rows=[[pl?'대표 메뉴':'장르',it.try],['가격',it.price],['영업시간',t.open],['쉬는 날',t.rest],['전화',t.tel]].filter(r=>r[1]);return rows.length?`<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>${t.open?'<div class="src" style="margin-top:6px">영업시간·쉬는 날·전화는 한국관광공사 자료예요. 바뀔 수 있으니 가기 전에 확인하세요.</div>':''}`:''})()}
      ${(it.say||[]).length?`<div class="say">${it.say.map(s=>`<div><b>${esc(s.src)}</b>${esc(s.text)}</div>`).join('')}</div>`:''}
      <div class="src">출처: ${(it.sources||[]).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join('')}</div>
-     <div class="acts">${saveBtn(g,it)}${pl?`<a class="pill dark" href="${mapUrl(it)}" target="_blank" rel="noopener">📍 네이버 지도 길찾기</a>`:''}<a class="pill line" href="#/rank/${slug}">랭킹에서 뽑기</a></div></div>`).join('')}
+     <div class="acts">${saveBtn(g,it)}${pl?`<a class="pill dark" href="${mapUrl(it)}" target="_blank" rel="noopener">📍 네이버 지도 길찾기</a>`:''}${it.tour&&it.tour.tel?`<a class="pill line" href="tel:${esc(it.tour.tel.replace(/[^0-9]/g,''))}">📞 전화 걸기</a>`:''}<button class="pill line" data-share="${slug}|${it.rank}">친구에게 보내기</button><a class="pill line" href="#/rank/${slug}">랭킹에서 뽑기</a></div></div>`).join('')}
    <div class="note"><b>고른 기준</b><br>${esc(g.criteria)}<br><br>가격·영업시간·메뉴는 바뀔 수 있어요. 가기 전에 한 번 더 확인해 주세요. 빠진 곳이 있으면 <a href="#" onclick="openTip('${slug}');return false" style="text-decoration:underline">제보</a>해 주세요.</div>`;
  },
  rank(slug){
@@ -370,6 +370,9 @@ function renderMe(){
 document.addEventListener('click',e=>{
   const s=e.target.closest('[data-save]');
   if(s){const k=s.dataset.save;saved.has(k)?(saved.delete(k),toast('내 찐추에서 뺐어요')):(saved.add(k),toast('내 찐추에 담았어요'));store();s.classList.toggle('on',saved.has(k));s.textContent=saved.has(k)?'♥ 담았어요':'♡ 내 찐추에 담기';renderMe();return}
+  const sh=e.target.closest('[data-share]');
+  if(sh){const [sl,n]=sh.dataset.share.split('|');const g=guide(sl);const it=g.items.find(i=>i.rank==n);const url=location.origin+location.pathname+'#/g/'+sl+'/'+n;const text=`찐추 추천: ${it.name} (${g.title} ${n}위)`;
+    if(navigator.share){navigator.share({title:it.name,text,url}).catch(()=>{})}else{navigator.clipboard.writeText(text+' '+url).then(()=>toast('링크를 복사했어요. 카톡에 붙여 넣으세요'))}return}
   const v=e.target.closest('[data-vote]');
   if(v){if(!me){openLogin();toast('로그인하면 뽑을 수 있어요');return}
     const [slug,k]=v.dataset.vote.split('|');const n=+k;const a=votes[slug]=votes[slug]||[];
