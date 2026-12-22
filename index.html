@@ -114,6 +114,7 @@ table.ov{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px}
 .gc .th img{display:block;width:100%;height:100%;object-fit:contain}
 .note{margin-top:30px;background:#f6f4f0;border-radius:18px;padding:20px 22px;font-size:14px;color:var(--sub);line-height:1.7}
 .note b{color:var(--ink)}
+.pp{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:#fff}.pp .who{font-size:13px;color:var(--sub)}.pp .who a{font-weight:800;color:var(--ink)}.pp h4{font-size:18px;margin:6px 0 2px}.pp .ar{font-size:13px;color:var(--sub)}.pp p{margin:8px 0 0;line-height:1.6}.pp .ft{display:flex;gap:12px;margin-top:10px;font-size:12px;color:var(--sub)}.pp .ft button{background:none;border:0;color:var(--sub);cursor:pointer;padding:0;font-size:12px;text-decoration:underline}.ppl{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(max-width:760px){.ppl{grid-template-columns:1fr}}.lgErr{color:var(--hot);font-size:14px;margin-top:8px;min-height:1em}
 .row1{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:14px 18px;background:#fff;margin-bottom:10px}
 .row1 .no{font-size:26px;font-weight:900;width:38px;text-align:center}
 .row1 .tx{flex:1;min-width:0}
@@ -198,9 +199,9 @@ footer .legal{margin-top:30px;padding-top:20px;border-top:1px solid #2a2826;font
 
 <div class="dim" id="dimLogin"><div class="modal">
   <button class="x" onclick="closeDim()">×</button>
-  <h2>찐추 시작하기</h2><p class="s">이름만 정하면 바로 써요. 담은 찐추와 표는 지금 쓰는 이 브라우저에 저장돼요.</p>
+  <h2>찐추 시작하기</h2><p class="s">이름만 정하면 바로 써요. 이 이름으로 찐추를 올리고, 다른 사람을 따라갈 수 있어요. 이름은 이 브라우저에 기억돼요.</p>
   <form onsubmit="doLogin(event)">
-    <label>찐추에서 쓸 이름</label><input id="lgName" maxlength="12" required>
+    <label>찐추에서 쓸 이름</label><input id="lgName" minlength="2" maxlength="12" required><div class="lgErr" id="lgErr"></div>
     <button class="go">시작하기</button>
   </form>
 </div></div>
@@ -216,12 +217,25 @@ footer .legal{margin-top:30px;padding-top:20px;border-top:1px solid #2a2826;font
   </form>
 </div></div>
 
+<div class="dim" id="dimPost"><div class="modal">
+  <button class="x" onclick="closeDim()">×</button>
+  <h2>내 찐추 올리기</h2><p class="s">내가 직접 써 보고 아끼는 가게·작품·물건을 알려 주세요. 나를 따라가는 사람들에게 보여요. 하루 5개까지, 주소(링크)는 못 넣어요.</p>
+  <form onsubmit="doPost(event)">
+    <label>무엇인가요? (가게·작품·물건 이름)</label><input id="poTitle" maxlength="40" required>
+    <label>분야</label><select id="poCat"><option>맛집</option><option>카페</option><option>웹툰·책</option><option>영화·드라마</option><option>물건</option><option>기타</option></select>
+    <label>동네 (가게일 때만)</label><input id="poArea" maxlength="30" placeholder="예: 마포구 연남동">
+    <label>왜 찐추인가요?</label><textarea id="poWhy" minlength="5" maxlength="200" required></textarea>
+    <div class="lgErr" id="poErr"></div>
+    <button class="go">올리기</button>
+  </form>
+</div></div>
+
 <footer>
   <div class="wrap">
     <div class="lg2"><img src="logo-wide.svg" alt="찐추"></div>
     <p style="margin-top:8px">진짜 추천만, 출처까지</p>
     <div class="cols">
-      <div><b>둘러보기</b><a href="#/guides">가이드</a><a href="#/rank">랭킹</a><a href="#/mine">내 찐추</a></div>
+      <div><b>둘러보기</b><a href="#/guides">가이드</a><a href="#/rank">랭킹</a><a href="#/people">사람들 찐추</a><a href="#/mine">내 찐추</a></div>
       <div><b>믿을 수 있게</b><a href="#/trust">고르는 법</a><a href="#/badges">배지</a><a href="#/biz">가게 사장님</a></div>
       <div><b>도움</b><a href="#/about">소개</a><a href="#" onclick="openTip();return false">제보하기</a><a href="#/report">잘못된 정보 알리기</a></div>
     </div>
@@ -232,10 +246,10 @@ footer .legal{margin-top:30px;padding-top:20px;border-top:1px solid #2a2826;font
 
 <script>
 let G=[];
-const MENU=[['전체','#/'],['가이드','#/guides'],['랭킹','#/rank'],['맛집','#/c/맛집'],['카페','#/c/카페'],['웹툰·책','#/c/웹툰·책'],['영화·드라마','#/c/영화·드라마']];
+const MENU=[['전체','#/'],['가이드','#/guides'],['랭킹','#/rank'],['사람들 찐추','#/people'],['맛집','#/c/맛집'],['카페','#/c/카페'],['웹툰·책','#/c/웹툰·책'],['영화·드라마','#/c/영화·드라마']];
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
-let saved=new Set(LS('jj2_saved',[]));let votes=LS('jj2_votes',{});let me=LS('jj2_me',null);
+let saved=new Set(LS('jj2_saved',[]));let votes=LS('jj2_votes',{});let me=LS('jj2_me',null);if(me&&!me.token)me=null;
 const store=()=>{localStorage.setItem('jj2_saved',JSON.stringify([...saved]));localStorage.setItem('jj2_votes',JSON.stringify(votes));localStorage.setItem('jj2_me',JSON.stringify(me))};
 const key=(g,it)=>g.slug+'#'+it.rank;
 const guide=s=>G.find(g=>g.slug===s);
@@ -282,6 +296,7 @@ const P={
    </div>
    <div class="deck">${G.slice(0,3).map((g,i)=>`<a class="dk dk${i+1}" href="#/g/${g.slug}"><small>${esc(g.cat)}</small><h3>${esc(g.title)}</h3><ol>${g.items.slice(0,3).map(it=>`<li><i>${it.rank}</i>${esc(it.name)}</li>`).join('')}</ol></a>`).join('')}</div></div>
    <section><div class="st"><h2>찐추 가이드</h2><small>편집팀이 고른 것</small><a class="all" href="#/guides">전부 보기 →</a></div><div class="gl">${G.map(guideCard).join('')}</div></section>
+   <section><div class="st"><h2>사람들이 올린 찐추</h2><small>직접 써 본 사람들의 추천</small><a class="all" href="#/people">전부 보기 →</a></div><div id="ppHome"><div class="empty">불러오는 중…</div></div></section>${(later('ppHome',api('/recent').then(d=>d.posts.length?`<div class="ppl">${d.posts.slice(0,6).map(ppCard).join('')}</div>`:`<div class="empty">아직 올라온 찐추가 없어요. <a href="#" onclick="openPost();return false" style="text-decoration:underline">처음으로 올리기</a></div>`)),'')}
    ${AW}`;
  },
  guides(){return head('가이드','찐추 가이드',`편집팀이 고른 가이드 ${G.length}개. 고른 이유와 출처를 같이 적었어요.`,cats().map(c=>`<a href="#/c/${c}">${c}</a>`).join(''))+`<section><div class="gl">${G.map(guideCard).join('')}</div></section>`},
@@ -317,11 +332,26 @@ const P={
    <section>${g.items.map(it=>{const on=v.includes(it.rank);return `<div class="row1"><div class="no">${it.rank}</div><div class="tx"><b><a href="${goPk(slug,it.rank)}">${esc(it.name)}</a></b><p>${esc(short(it.area))} · ${esc(it.bestFor)}</p></div><button class="pill line ${on?'on':''}" data-vote="${slug}|${it.rank}">${on?'✓ 뽑음':'▲ 뽑기'}</button></div>`}).join('')}
    <div class="ballot">내 표 ${[0,1,2].map(i=>`<i class="${v[i]?'on':''}">${i+1}</i>`).join('')} ${3-v.length}표 남음</div></section>`;
  },
+ people(){
+  later('ppAll',api('/recent').then(d=>d.posts.length?`<div class="ppl">${d.posts.map(ppCard).join('')}</div>`:`<div class="empty">아직 올라온 찐추가 없어요.<br>내가 아끼는 곳을 처음으로 올려 주세요.</div>`));
+  return head('사람들','사람들이 올린 찐추','편집팀 가이드와 따로, 찐추를 쓰는 사람들이 직접 올린 추천이에요. 마음 맞는 사람을 따라가면 그 사람 찐추가 내 소식에 모여요.',`<a href="#" onclick="openPost();return false" class="on">+ 내 찐추 올리기</a>`)+`<section><div id="ppAll"><div class="empty">불러오는 중…</div></div></section>`;
+ },
+ u(id){
+  later('ppU',api('/u/'+encodeURIComponent(id)).then(d=>{if(d.error)return `<div class="empty">${esc(d.error)}</div>`;
+   const mine=me&&me.id===d.id;const on=myFollows.includes(d.id);
+   return `<div class="prof"><div class="av">${esc(d.name[0])}</div><div><h1>${esc(d.name)}님의 찐추</h1><p>올린 찐추 ${d.posts.length}개 · 따라가는 사람 ${d.followers}명</p></div><div class="acts">${mine?`<a class="pill dark" href="#/mine">내 찐추로</a>`:`<button class="pill ${on?'line on':'dark'}" data-follow="${esc(d.id)}">${on?'✓ 따라가는 중':'+ 따라가기'}</button>`}</div></div>
+    <section>${d.posts.length?`<div class="ppl">${d.posts.map(ppCard).join('')}</div>`:`<div class="empty">아직 올린 찐추가 없어요.</div>`}</section>`}));
+  return `<div id="ppU"><div class="empty" style="margin-top:40px">불러오는 중…</div></div>`;
+ },
  mine(){
+  later('ppMine',api('/u/'+me.id).then(d=>d.posts&&d.posts.length?`<div class="ppl">${d.posts.map(ppCard).join('')}</div>`:`<div class="empty">아직 올린 찐추가 없어요.<br><a href="#" onclick="openPost();return false" style="text-decoration:underline">내가 아끼는 곳 올리기</a></div>`));
+  later('ppFeed',api('/feed',{token:me.token}).then(d=>d.error?`<div class="empty">${esc(d.error)}</div>`:d.posts.length?`<div class="ppl">${d.posts.map(ppCard).join('')}</div>`:`<div class="empty">${d.people.length?'따라가는 사람이 아직 올린 찐추가 없어요.':'아직 따라가는 사람이 없어요.<br><a href="#/people" style="text-decoration:underline">사람들 찐추</a>에서 마음 맞는 사람을 따라가 보세요.'}</div>`));
   const list=allItems().filter(x=>saved.has(key(x.g,x)));
   const vs=Object.entries(votes).flatMap(([s,ks])=>{const g=guide(s);return g?ks.map(k=>({...g.items.find(i=>i.rank===k),g})).filter(x=>x.name):[]});
   const card=x=>`<a class="mi" href="${goPk(x.g.slug,x.rank)}"><small>${esc(x.g.title)}</small><b>${esc(x.name)}</b><p>${esc(x.area)}</p></a>`;
   return `<div class="prof"><div class="av">${esc(me.name[0])}</div><div><h1>${esc(me.name)}님의 찐추</h1><p>담은 찐추 ${list.length}개 · 뽑은 표 ${vs.length}개</p></div><div class="acts"><button class="pill line" onclick="logout()">로그아웃</button><a class="pill dark" href="#/guides">더 담으러 가기</a></div></div>
+   <section><div class="st"><h2>내가 올린 찐추</h2><a class="all" href="#" onclick="openPost();return false">+ 올리기</a></div><div id="ppMine"><div class="empty">불러오는 중…</div></div></section>
+   <section><div class="st"><h2>따라가는 사람 소식</h2><a class="all" href="#/people">사람 찾기 →</a></div><div id="ppFeed"><div class="empty">불러오는 중…</div></div></section>
    <section><div class="st"><h2>담아 둔 찐추</h2></div>${list.length?`<div class="mini">${list.map(card).join('')}</div>`:`<div class="empty">아직 담은 찐추가 없어요.<br>가이드에서 "내 찐추에 담기"를 누르면 여기에 모여요.</div>`}</section>
    <section><div class="st"><h2>내가 뽑은 것</h2></div>${vs.length?`<div class="mini">${vs.map(card).join('')}</div>`:`<div class="empty">아직 뽑은 게 없어요. <a href="#/rank" style="text-decoration:underline">랭킹</a>에서 3표씩 뽑아 보세요.</div>`}</section>`;
  },
@@ -357,7 +387,7 @@ function route(){
   if(a==='mine'&&!me){if(!app.innerHTML)app.innerHTML=P.home();renderMe();openLogin(()=>route());return}
   const f=a?P[a]:P.home;
   app.innerHTML=f?f(arg):P.nf();
-  const on=a===''?'#/':a==='c'?'#/c/'+arg:a==='g'?'#/c/'+(guide(arg.split('/')[0])?.cat||''):a==='rank'?'#/rank':a==='guides'?'#/guides':'';
+  const on=a==='people'||a==='u'?'#/people':a===''?'#/':a==='c'?'#/c/'+arg:a==='g'?'#/c/'+(guide(arg.split('/')[0])?.cat||''):a==='rank'?'#/rank':a==='guides'?'#/guides':'';
   document.querySelectorAll('#menu a').forEach(x=>x.classList.toggle('on',decodeURIComponent(x.getAttribute('href'))===on));
   renderMe();
   const n=a==='g'?r[1]:null;const el=n&&document.getElementById('pk-'+n);
@@ -373,6 +403,13 @@ document.addEventListener('click',e=>{
   const sh=e.target.closest('[data-share]');
   if(sh){const [sl,n]=sh.dataset.share.split('|');const g=guide(sl);const it=g.items.find(i=>i.rank==n);const url=location.origin+location.pathname+'#/g/'+sl+'/'+n;const text=`찐추 추천: ${it.name} (${g.title} ${n}위)`;
     if(navigator.share){navigator.share({title:it.name,text,url}).catch(()=>{})}else{navigator.clipboard.writeText(text+' '+url).then(()=>toast('링크를 복사했어요. 카톡에 붙여 넣으세요'))}return}
+  const fo=e.target.closest('[data-follow]');
+  if(fo){if(!me){openLogin(()=>route());toast('이름을 정하면 따라갈 수 있어요');return}const id=fo.dataset.follow;const on=!myFollows.includes(id);
+    api('/follow',{token:me.token,id,on}).then(d=>{if(d.error){toast(d.error);return}myFollows=myFollows.filter(x=>x!==id);if(on)myFollows.unshift(id);toast(on?'따라가요. 이 사람 찐추가 내 소식에 모여요':'따라가기를 그만뒀어요');route()});return}
+  const dl=e.target.closest('[data-del]');
+  if(dl){if(!confirm('이 찐추를 지울까요?'))return;api('/delete',{token:me.token,id:dl.dataset.del}).then(()=>{toast('지웠어요');route()});return}
+  const rp=e.target.closest('[data-rep]');
+  if(rp){if(!confirm('이 글을 신고할까요? 신고가 3번 모이면 숨겨져요.'))return;api('/report',{id:rp.dataset.rep}).then(()=>toast('신고했어요'));return}
   const v=e.target.closest('[data-vote]');
   if(v){if(!me){openLogin();toast('로그인하면 뽑을 수 있어요');return}
     const [slug,k]=v.dataset.vote.split('|');const n=+k;const a=votes[slug]=votes[slug]||[];
@@ -384,13 +421,23 @@ function closeDim(){document.querySelectorAll('.dim').forEach(d=>d.classList.rem
 document.querySelectorAll('.dim').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)closeDim()}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDim()});
 function openLogin(after){window._after=after;document.getElementById('dimLogin').classList.add('on');setTimeout(()=>document.getElementById('lgName').focus(),50)}
-function doLogin(e){e.preventDefault();me={name:document.getElementById('lgName').value.trim()};store();document.getElementById('dimLogin').classList.remove('on');renderMe();toast(`${me.name}님, 반가워요`);const f=window._after;window._after=null;if(f)f()}
+const API='https://jjinchu-api.lovesjy201.workers.dev';
+function api(p,b){return fetch(API+p,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{}).then(r=>r.json()).catch(()=>({error:'잠시 뒤 다시 해 주세요',posts:[],people:[]}))}
+function later(id,pr){pr.then(h=>{const el=document.getElementById(id);if(el)el.innerHTML=h})}
+let myFollows=[];function loadMe(){if(me)api('/me',{token:me.token}).then(d=>{if(d.error==='다시 로그인해 주세요'){me=null;store();renderMe()}else if(d.follows){myFollows=d.follows;if(/^#\/u\//.test(location.hash))route()}})}
+const ago=t=>{const m=(Date.now()-t)/6e4;return m<60?Math.max(1,m|0)+'분 전':m<1440?(m/60|0)+'시간 전':(m/1440|0)+'일 전'};
+function ppCard(p){const mine=me&&me.id===p.uid;return `<div class="pp"><div class="who"><a href="#/u/${esc(p.uid)}">${esc(p.name)}</a>님의 찐추 · ${esc(p.cat)} · ${ago(p.at)}</div><h4>${esc(p.title)}</h4>${p.area?`<div class="ar">${esc(p.area)}</div>`:''}<p>${esc(p.why)}</p><div class="ft">${mine?`<button data-del="${esc(p.id)}">지우기</button>`:`<button data-rep="${esc(p.id)}">신고</button>`}</div></div>`}
+function openPost(){if(!me){openLogin(()=>openPost());toast('이름을 정하면 올릴 수 있어요');return}document.getElementById('poErr').textContent='';document.getElementById('dimPost').classList.add('on');setTimeout(()=>document.getElementById('poTitle').focus(),50)}
+function doPost(e){e.preventDefault();const f=e.target;const b={token:me.token,title:poTitle.value,cat:poCat.value,area:poArea.value,why:poWhy.value};
+  api('/post',b).then(d=>{if(d.error){document.getElementById('poErr').textContent=d.error;return}f.reset();closeDim();toast('올렸어요');route()})}
+function doLogin(e){e.preventDefault();const n=document.getElementById('lgName').value.trim();const er=document.getElementById('lgErr');er.textContent='';
+  api('/join',{name:n}).then(d=>{if(d.error){er.textContent=d.error;return}me={id:d.id,name:d.name,token:d.token};myFollows=[];store();document.getElementById('dimLogin').classList.remove('on');renderMe();toast(`${me.name}님, 반가워요`);const f=window._after;window._after=null;if(f)f();else route()})}
 function logout(){me=null;store();toast('로그아웃했어요');location.hash='#/'}
 function openTip(slug){document.getElementById('tpGuide').innerHTML=G.map(g=>`<option value="${g.slug}" ${g.slug===slug?'selected':''}>${esc(g.title)}</option>`).join('')+'<option value="">새 가이드</option>';document.getElementById('dimTip').classList.add('on')}
 function doTip(e){e.preventDefault();const t=LS('jj2_tips',[]);t.push({n:document.getElementById('tpName').value,g:document.getElementById('tpGuide').value,w:document.getElementById('tpWhy').value,at:Date.now()});localStorage.setItem('jj2_tips',JSON.stringify(t));e.target.reset();closeDim();toast('제보 고마워요. 편집팀이 확인할게요')}
 let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1900)}
 document.getElementById('menu').innerHTML=MENU.map(([n,h])=>`<a href="${h}">${n}</a>`).join('');
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',route);loadMe();
 fetch('guides.json?v='+Date.now()).then(r=>r.json()).then(d=>{G=d;route()}).catch(()=>{document.getElementById('app').innerHTML='<div class="empty" style="margin-top:40px">가이드를 불러오지 못했어요. 새로 고침해 주세요.</div>'});
 </script>
 </body>
