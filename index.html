@@ -107,6 +107,11 @@ table.ov{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px}
 .pk .src a{text-decoration:underline}
 .pk .acts{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
 .pk .acts .pill{height:38px;padding:0 16px;font-size:14px}
+.pk .ph{margin:-26px -28px 20px;position:relative;background:var(--cream);border-radius:24px 24px 0 0;overflow:hidden}
+.pk .ph img{display:block;width:100%;height:340px;object-fit:contain}
+.cr{position:absolute;right:10px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 8px;border-radius:999px}
+.gc .th{margin:-22px -22px 16px;height:160px;background:var(--cream);border-radius:22px 22px 0 0;overflow:hidden}
+.gc .th img{display:block;width:100%;height:100%;object-fit:contain}
 .note{margin-top:30px;background:#f6f4f0;border-radius:18px;padding:20px 22px;font-size:14px;color:var(--sub);line-height:1.7}
 .note b{color:var(--ink)}
 .row1{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:14px 18px;background:#fff;margin-bottom:10px}
@@ -220,7 +225,7 @@ footer .legal{margin-top:30px;padding-top:20px;border-top:1px solid #2a2826;font
       <div><b>믿을 수 있게</b><a href="#/trust">고르는 법</a><a href="#/badges">배지</a><a href="#/biz">가게 사장님</a></div>
       <div><b>도움</b><a href="#/about">소개</a><a href="#" onclick="openTip();return false">제보하기</a><a href="#/report">잘못된 정보 알리기</a></div>
     </div>
-    <div class="legal">찐추 가이드는 공개된 기사·가이드·후기를 읽고 편집팀이 골랐어요. 인용한 말에는 출처를 붙였고, 가격·영업시간은 바뀔 수 있으니 가기 전에 한 번 더 확인하세요. 돈을 받고 넣은 곳은 없어요.</div>
+    <div class="legal">찐추 가이드는 공개된 기사·가이드·후기를 읽고 편집팀이 골랐어요. 인용한 말에는 출처를 붙였고, 가게 사진은 한국관광공사가 공공누리로 개방한 사진을 그대로 썼어요. 가격·영업시간은 바뀔 수 있으니 가기 전에 한 번 더 확인하세요. 돈을 받고 넣은 곳은 없어요.</div>
   </div>
 </footer>
 <div class="toast" id="toast"></div>
@@ -236,14 +241,17 @@ const key=(g,it)=>g.slug+'#'+it.rank;
 const guide=s=>G.find(g=>g.slug===s);
 const isPlace=g=>g.cat==='맛집'||g.cat==='카페';
 const unit=g=>isPlace(g)?'곳':'편';
-const mapUrl=it=>'https://map.naver.com/p/search/'+encodeURIComponent(((it.area||'').replace(/^서울\s*/,'').split(/[ ·/(]/)[0]||'서울')+' '+it.name.replace(/\s*\(.*\)/,''));
+const nm0=it=>it.name.replace(/\s*\(.*\)/,'');
+const mapUrl=it=>{const t=it.tour;if(t&&t.x)return 'https://map.naver.com/p/search/'+encodeURIComponent(nm0(it))+'?c='+t.x+','+t.y+',17,0,0,0,dh';const gu=((it.area||'').match(/(\S+구)/)||[,''])[1];return 'https://map.naver.com/p/search/'+encodeURIComponent((gu?gu+' ':'')+nm0(it))};
+const photo=it=>it.tour&&it.tour.img?it.tour.img.replace(/^http:/,'https:'):'';
+const credit=it=>`<a class="cr" href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=${it.tour.id}" target="_blank" rel="noopener">사진 한국관광공사 · 공공누리 제${(it.tour.cp||'').replace('Type','')}유형</a>`;
 const cats=()=>[...new Set(G.map(g=>g.cat))];
 const allItems=()=>G.flatMap(g=>g.items.map(it=>({...it,g})));
 const srcN=items=>new Set(items.flatMap(i=>(i.sources||[]).map(s=>s.url))).size;
 const short=a=>(a||'').split(' · ')[0].replace(/^서울\s*/,'');
 
 function guideCard(g){
-  return `<a class="gc" href="#/g/${g.slug}"><div class="tp"><small>${esc(g.cat)}</small><span class="cnt">${g.items.length}${unit(g)} · 출처 ${srcN(g.items)}개</span></div>
+  return `<a class="gc" href="#/g/${g.slug}">${(()=>{const f=g.items.find(photo);return f?`<div class="th"><img src="${photo(f)}" alt="" loading="lazy"></div>`:''})()}<div class="tp"><small>${esc(g.cat)}</small><span class="cnt">${g.items.length}${unit(g)} · 출처 ${srcN(g.items)}개</span></div>
    <h3>${esc(g.title)}</h3><p>${esc(g.intro)}</p>
    <ol>${g.items.slice(0,3).map(it=>`<li><i>${it.rank}</i>${esc(it.name)}<span>${esc(short(it.area))}</span></li>`).join('')}</ol></a>`;
 }
@@ -291,12 +299,12 @@ const P={
     <ul>${rest.slice(0,3).map(it=>`<li>${esc(it.bestFor)}<b>${it.rank}. ${esc(it.name)}</b></li>`).join('')}</ul></div>
    <table class="ov"><thead><tr><th>#</th><th>이름</th><th>${pl?'동네':'작가·방송'}</th><th>이런 사람에게</th></tr></thead><tbody>
     ${g.items.map(it=>`<tr><td>${it.rank}</td><td><a href="${goPk(slug,it.rank)}">${esc(it.name)}</a></td><td>${esc(pl?short(it.area):it.area)}</td><td>${esc(it.bestFor)}</td></tr>`).join('')}</tbody></table>
-   ${g.items.map(it=>`<div class="pk" id="pk-${it.rank}"><div class="hd"><div class="no">${it.rank}</div><div><h3>${esc(it.name)}</h3><div class="ar">${esc(it.area)}${it.address?' · '+esc(it.address):''}</div>${it.bestFor?`<span class="bf">${esc(it.bestFor)}</span>`:''}</div></div>
+   ${g.items.map(it=>`<div class="pk" id="pk-${it.rank}">${photo(it)?`<figure class="ph"><img src="${photo(it)}" alt="${esc(it.name)}" loading="lazy">${credit(it)}</figure>`:''}<div class="hd"><div class="no">${it.rank}</div><div><h3>${esc(it.name)}</h3><div class="ar">${esc(it.area)}${(it.address||(it.tour&&it.tour.addr))?' · '+esc(it.address||it.tour.addr):''}</div>${it.bestFor?`<span class="bf">${esc(it.bestFor)}</span>`:''}</div></div>
      <div class="why">${esc(it.why)}</div>
      ${(it.try||it.price)?`<dl>${it.try?`<dt>${pl?'대표 메뉴':'장르'}</dt><dd>${esc(it.try)}</dd>`:''}${it.price?`<dt>가격</dt><dd>${esc(it.price)}</dd>`:''}</dl>`:''}
      ${(it.say||[]).length?`<div class="say">${it.say.map(s=>`<div><b>${esc(s.src)}</b>${esc(s.text)}</div>`).join('')}</div>`:''}
      <div class="src">출처: ${(it.sources||[]).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join('')}</div>
-     <div class="acts">${saveBtn(g,it)}${pl?`<a class="pill line" href="${mapUrl(it)}" target="_blank" rel="noopener">네이버 지도</a>`:''}<a class="pill line" href="#/rank/${slug}">랭킹에서 뽑기</a></div></div>`).join('')}
+     <div class="acts">${saveBtn(g,it)}${pl?`<a class="pill dark" href="${mapUrl(it)}" target="_blank" rel="noopener">📍 네이버 지도 길찾기</a>`:''}<a class="pill line" href="#/rank/${slug}">랭킹에서 뽑기</a></div></div>`).join('')}
    <div class="note"><b>고른 기준</b><br>${esc(g.criteria)}<br><br>가격·영업시간·메뉴는 바뀔 수 있어요. 가기 전에 한 번 더 확인해 주세요. 빠진 곳이 있으면 <a href="#" onclick="openTip('${slug}');return false" style="text-decoration:underline">제보</a>해 주세요.</div>`;
  },
  rank(slug){
